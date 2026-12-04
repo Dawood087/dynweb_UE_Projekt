@@ -2,18 +2,17 @@
 
 function loadSocialPosts(PDO $pdo, string $user, string $tag, string $search): array
 {
-    $likesField = "0 AS likes";
-
- // Ausgabe wenn lowresvideo_exists = 1, sonst keine Ausgabe + nur Videos mit unserer Gruppennummer
+    // Nur Posts mit vorhandenen Videos und gültigen User-Bildern anzeigen.
     $sql = "SELECT p.id AS post_id, u.username, u.user_realname, u.user_image,
-                   p.post_video_file, p.post_text, p.lowresvideo_exists, $likesField,
+                   p.post_video_file, p.post_text, p.lowresvideo_exists,
                    GROUP_CONCAT(DISTINCT t.name SEPARATOR ',') AS tags
             FROM post p
             JOIN user u ON p.fk_user = u.id
             LEFT JOIN post_tag pt ON pt.fk_post = p.id
             LEFT JOIN tag t ON pt.fk_tag = t.id
-            WHERE p.post_video_file LIKE '19_%'
-              AND p.lowresvideo_exists = 1";
+            WHERE p.post_video_file LIKE '19!_%' ESCAPE '!'
+              AND p.lowresvideo_exists = 1
+              AND u.invalid_file = 0";
 
     
     $params = [];
@@ -69,8 +68,10 @@ function loadSocialTagCounts(PDO $pdo, ?array $tags = null): array
             FROM tag t
             JOIN post_tag pt ON pt.fk_tag = t.id
             JOIN post p ON p.id = pt.fk_post
+            JOIN user u ON p.fk_user = u.id
             WHERE p.post_video_file LIKE '19!_%' ESCAPE '!'
-            AND p.lowresvideo_exists = 1";
+              AND p.lowresvideo_exists = 1
+              AND u.invalid_file = 0";
     $params = [];
 
     if ($tags !== null) {
@@ -96,13 +97,17 @@ function loadSocialTagCounts(PDO $pdo, ?array $tags = null): array
     return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
 }
 
-// 5 User fürd die Sidebar laden, die zuletzt einen Post erstellt haben
+// Die fünf User mit den neuesten passenden Posts für die Sidebar laden.
 function loadRecentSocialPosters(PDO $pdo): array
 {
-    $sql = "SELECT DISTINCT u.username, u.user_realname, u.user_image
+    $sql = "SELECT u.username, u.user_realname, u.user_image, MAX(p.post_date) AS latest_post_date
             FROM post p
             JOIN user u ON p.fk_user = u.id
-            WHERE p.post_video_file LIKE '19_%'
+            WHERE p.post_video_file LIKE '19!_%' ESCAPE '!'
+              AND p.lowresvideo_exists = 1
+              AND u.invalid_file = 0
+            GROUP BY u.id, u.username, u.user_realname, u.user_image
+            ORDER BY latest_post_date DESC
             LIMIT 5";
 
     $stmt = $pdo->prepare($sql);
