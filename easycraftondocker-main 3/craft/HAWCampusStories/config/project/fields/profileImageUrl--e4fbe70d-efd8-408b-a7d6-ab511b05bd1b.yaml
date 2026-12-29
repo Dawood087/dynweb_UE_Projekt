@@ -1,0 +1,15 @@
+{
+  "columnSuffix": null,
+  "handle": "profileImageUrl",
+  "instructions": "Adresse des Profilbilds. Ohne Bild wird ein neutrales Symbol angezeigt.",
+  "name": "Profilbild (URL)",
+  "searchable": false,
+  "settings": {
+    "types": [
+      "url"
+    ]
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Link"
+}

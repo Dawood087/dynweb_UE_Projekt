@@ -1,0 +1,43 @@
+{
+  "columnSuffix": null,
+  "handle": "profileRole",
+  "instructions": null,
+  "name": "Rolle",
+  "searchable": false,
+  "settings": {
+    "customOptions": false,
+    "options": [
+      {
+        "__assoc__": [
+          [
+            "label",
+            "Student"
+          ],
+          [
+            "value",
+            "student"
+          ],
+          [
+            "default",
+            true
+          ]
+        ]
+      },
+      {
+        "__assoc__": [
+          [
+            "label",
+            "Dozent"
+          ],
+          [
+            "value",
+            "dozent"
+          ]
+        ]
+      }
+    ]
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Dropdown"
+}

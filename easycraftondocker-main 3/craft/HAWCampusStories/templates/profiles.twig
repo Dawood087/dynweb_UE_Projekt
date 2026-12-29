@@ -1,0 +1,31 @@
+{% extends "base.twig" %}
+
+{% block title %}{{ entry.title }} – HAW Campus Stories{% endblock %}
+{% block profile_nav_class %} active{% endblock %}
+
+{% block content %}
+  <main class="container py-5">
+    <h1 class="text-primary fw-bold mb-4">{{ entry.title }}</h1>
+    {% set profiles = craft.entries().section('campusProfiles').orderBy('title ASC, id ASC').all() %}
+    {% if profiles %}
+      <ul class="list-unstyled row row-cols-2 row-cols-sm-3 row-cols-lg-4 g-3">
+        {% for person in profiles %}
+          <li class="col">
+            <a class="card h-100 p-3 border-0 shadow-sm text-center text-decoration-none text-dark custom_profile_card"
+               href="/profile.php?user={{ person.slug|url_encode }}"
+               aria-label="{{ person.title }}, {{ person.profileRole.label }}">
+              {% include "_profileAvatar.twig" with {person: person, avatarClass: 'custom_profile_avatar_small mx-auto', lazy: true} only %}
+              <span class="mt-2 fw-semibold">{{ person.profileRole.label }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">Aktuell sind keine Profile veröffentlicht.</p>
+    {% endif %}
+  </main>
+{% endblock %}
+
+{% block footer_links %}
+  {% include "_profileFooter.twig" %}
+{% endblock %}

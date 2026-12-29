@@ -1,0 +1,29 @@
+{
+  "defaultPlacement": "end",
+  "enableVersioning": true,
+  "entryTypes": [
+    {
+      "uid": "17c4f683-864b-4421-b7aa-bc272f2a33af"
+    }
+  ],
+  "handle": "campusProfiles",
+  "minAuthors": 1,
+  "maxAuthors": 1,
+  "name": "Campus-Profile",
+  "previewTargets": [
+    {
+      "label": "Primary entry page",
+      "urlFormat": "{url}"
+    }
+  ],
+  "propagationMethod": "all",
+  "siteSettings": {
+    "817f2344-05ff-438d-ab29-1b68445a422b": {
+      "enabledByDefault": true,
+      "hasUrls": true,
+      "uriFormat": "profile/{slug}",
+      "template": "profile"
+    }
+  },
+  "type": "channel"
+}

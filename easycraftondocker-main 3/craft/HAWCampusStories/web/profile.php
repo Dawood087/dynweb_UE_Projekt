@@ -1,23 +1,18 @@
 <?php
-$profile = [
-  'name' => 'David Piekarski',
-  'handle' => 'davidpiekarski',
-  'role' => 'Student',
-  'location' => 'Kiel, Deutschland',
-  'bio' => 'Studierender im Semester 3 des Studiengangs Multimedia Production an der HAW Kiel.',
-  'followers' => 0,
-  'following' => 0,
-  'posts' => 5,
-  'avatar' => 'http://haw-kiel.florianschatz.de/dywe/assets/images/19_davidpiekarski.jpg',
-  'stats' => [
-    ['label' => 'Studiengang', 'value' => 'Multimedia Production'],
-    ['label' => 'Semester', 'value' => '3. Semester'],
-    ['label' => 'Interessen', 'value' => 'Design, Video Editing, Sport, Social Media'],
-  ]
-];
-require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-$loader = new \Twig\Loader\FilesystemLoader(dirname(__DIR__) . '/templates');
-$twig = new \Twig\Environment($loader, array('autoescape' => 'html'));
+$slug = $_GET['user'] ?? '';
 
-echo $twig->render('profile.twig', array('profile' => $profile));
+if ($slug === '') {
+    header('Location: /profile', true, 302);
+    exit;
+}
+
+if (!is_string($slug) || !preg_match('/\A[\p{L}\p{N}_-]{1,255}\z/u', $slug)) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=UTF-8');
+    exit('Profil nicht gefunden.');
+}
+
+// Craft löst dieselbe Detailseite auch über /profile/{slug} auf.
+$_GET['p'] = 'profile/' . $slug;
+require __DIR__ . '/index.php';

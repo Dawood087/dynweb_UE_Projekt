@@ -1,4 +1,4 @@
-dateModified: 1793631081
+dateModified: 1798556452
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,13 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    ef746fbe-6c6a-49b2-9ef9-edd4852a4965: "Benutzername"
+    e4fbe70d-efd8-408b-a7d6-ab511b05bd1b: "Profilbild (URL)"
+    45ebef81-1750-487b-953e-c817d9de1b7d: "Rolle"
+    17c4f683-864b-4421-b7aa-bc272f2a33af: "Campus-Profil"
+    04017efb-b869-4acc-8347-e788b6735ce8: "Profilübersicht"
+    c4658858-8e8b-43aa-8bdb-e1d5c3df801e: "Campus-Profile"
+    4a9d8aec-5567-40ac-9348-435d7483412d: "Profilübersicht"
     0ab710de-44f5-472e-aa90-f207112c657b: Eventbild # Eventbild
     0b233b26-9a53-45e7-ac65-7d544880f7ce: HAWCampusStories # HAWCampusStories
     313c0dab-9c2e-4b6a-a947-a68ce99e4281: Kosten # Kosten

@@ -1,0 +1,6 @@
+{% set imageUrl = person.profileImageUrl.url ?? '' %}
+<span class="custom_profile_avatar custom_profile_avatar_frame rounded-circle bg-body-secondary {{ avatarClass|default('') }}" aria-hidden="true">
+  {% if imageUrl starts with 'https://' or imageUrl starts with 'http://' %}
+    <img src="{{ imageUrl }}" alt=""{% if lazy|default(false) %} loading="lazy"{% endif %} onerror="this.hidden = true">
+  {% endif %}
+</span>

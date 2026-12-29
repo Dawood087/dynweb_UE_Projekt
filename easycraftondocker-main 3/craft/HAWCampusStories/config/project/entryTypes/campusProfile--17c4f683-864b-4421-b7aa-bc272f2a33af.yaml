@@ -1,0 +1,51 @@
+{
+  "name": "Campus-Profil",
+  "handle": "campusProfile",
+  "hasTitleField": true,
+  "titleFormat": null,
+  "showSlugField": true,
+  "showStatusField": true,
+  "titleTranslationMethod": "site",
+  "slugTranslationMethod": "site",
+  "uiLabelFormat": "{title}",
+  "fieldLayouts": {
+    "abd84136-49cc-4d81-8cf2-14adb04b122f": {
+      "tabs": [
+        {
+          "name": "Inhalt",
+          "uid": "2fbfa3c8-0b66-46e2-a807-bce73776045b",
+          "elements": [
+            {
+              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
+              "uid": "a0c343ff-31a4-471e-8500-32faae8e81cf",
+              "label": "Vollständiger Name",
+              "required": true,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "0bb876de-2f3e-41df-ad3d-4418e184fa3b",
+              "fieldUid": "ef746fbe-6c6a-49b2-9ef9-edd4852a4965",
+              "required": true,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "dd1f9d4d-f4b6-4600-98d8-cb59a557919d",
+              "fieldUid": "e4fbe70d-efd8-408b-a7d6-ab511b05bd1b",
+              "required": false,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "e80c95d8-3e50-4d7f-939a-3960a2333174",
+              "fieldUid": "45ebef81-1750-487b-953e-c817d9de1b7d",
+              "required": true,
+              "width": 100
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

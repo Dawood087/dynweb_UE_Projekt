@@ -1,0 +1,30 @@
+{
+  "name": "Profilübersicht",
+  "handle": "campusProfileOverview",
+  "hasTitleField": true,
+  "titleFormat": null,
+  "showSlugField": true,
+  "showStatusField": true,
+  "titleTranslationMethod": "site",
+  "slugTranslationMethod": "site",
+  "uiLabelFormat": "{title}",
+  "fieldLayouts": {
+    "2e1262da-b1de-4753-94c2-28d246d5d14b": {
+      "tabs": [
+        {
+          "name": "Inhalt",
+          "uid": "f2e023b3-5027-49a6-bdca-7dc162b327e7",
+          "elements": [
+            {
+              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
+              "uid": "09b3afed-5fd3-4578-b71b-7931234f2dfb",
+              "label": null,
+              "required": true,
+              "width": 100
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "columnSuffix": null,
+  "handle": "profileUsername",
+  "instructions": "Benutzername ohne @.",
+  "name": "Benutzername",
+  "searchable": true,
+  "settings": {
+    "charLimit": 80,
+    "multiline": false
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\PlainText"
+}
