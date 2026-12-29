@@ -1,7 +1,6 @@
 <?php
 
-function loadSocialPosts(PDO $pdo, string $user, string $tag, string $search): array
-{
+function loadSocialPosts(PDO $pdo, string $user, string $tag, string $search): array {
     // Nur Posts mit vorhandenen Videos und gültigen User-Bildern anzeigen.
     $sql = "SELECT p.id AS post_id, u.username, u.user_realname, u.user_image,
                    p.post_video_file, p.post_text, p.lowresvideo_exists,
