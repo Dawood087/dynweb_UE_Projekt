@@ -30,24 +30,44 @@
             },
             {
               "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "b5f71c54-7635-4e06-890d-778da8e439ba",
+              "fieldUid": "b41473ff-f5b8-486e-b2c3-fa5bd247f2fb",
+              "required": false,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "8cbf9c66-8f21-444d-aa2b-c2d703ff090b",
+              "fieldUid": "4755b4f1-78ec-4db8-a738-4e90d5305e8e",
+              "required": false,
+              "width": 50
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "e58906e5-be86-4209-ba51-a77d4492dd24",
+              "fieldUid": "dcfb22fb-bbca-46ca-8340-2fdf6de15380",
+              "required": false,
+              "width": 50
+            }
+          ]
+        },
+        {
+          "name": "Optionaler Bildplan",
+          "uid": "e017e0a8-67ad-4833-a568-7c9576c1fa2a",
+          "elements": [
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
               "uid": "c4fa7059-9171-42af-abe7-bcf8b9619afe",
               "fieldUid": "0966984c-d902-4a3d-abef-06a8115db3b7",
-              "required": true,
+              "required": false,
               "width": 50
             },
             {
               "type": "craft\\fieldlayoutelements\\CustomField",
               "uid": "35feaf1f-c8e8-4058-8177-bc073ab4a1ce",
               "fieldUid": "63292113-dcb2-46fc-b424-f0cbf172a30e",
-              "required": true,
-              "width": 50
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "b5f71c54-7635-4e06-890d-778da8e439ba",
-              "fieldUid": "b41473ff-f5b8-486e-b2c3-fa5bd247f2fb",
               "required": false,
-              "width": 100
+              "width": 50
             }
           ]
         }

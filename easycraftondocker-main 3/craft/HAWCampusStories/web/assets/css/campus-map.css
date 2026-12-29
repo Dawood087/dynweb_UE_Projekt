@@ -1,56 +1,94 @@
-.campus-map-page {
-  max-width: 77rem;
-}
-
-.campus-map-figure {
+.campus-map,
+.campus-map-fallback {
   overflow: hidden;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-tertiary-bg);
 }
 
-.campus-map-image {
+.campus-map {
+  min-height: 19rem;
+  height: clamp(19rem, 55vh, 30rem);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  isolation: isolate;
+}
+
+.campus-plan {
   position: relative;
-  background-color: #e8f0f3;
 }
 
-.campus-map-pin {
+.campus-plan-point {
   position: absolute;
-  inset: var(--pin-y) auto auto var(--pin-x);
-  transform: translate(-50%, -50%);
+  top: var(--pin-y);
+  left: var(--pin-x);
+  translate: -50% -50%;
+}
+
+.campus-plan-point,
+.campus-map-dot {
   display: grid;
-  place-items: center;
-  width: clamp(1.8rem, 3.7vw, 2.45rem);
+  width: 1.9rem;
   aspect-ratio: 1;
+  place-items: center;
   border: .125rem solid #fff;
   border-radius: 50%;
   background-color: #00305d;
   color: #fff;
-  font-size: clamp(.72rem, 1.7vw, .95rem);
+  font-size: .75rem;
   font-weight: 700;
-  box-shadow: 0 .18rem .45rem #0a274c54;
+  line-height: 1;
   text-decoration: none;
 }
 
-.campus-map-pin:hover,
-.campus-map-pin:focus-visible {
-  background-color: #007488;
+.campus-plan-point:hover,
+.campus-map-marker:focus-visible .campus-map-dot {
+  background-color: #165680;
   color: #fff;
-  outline: .15rem solid #00305d;
-  outline-offset: .15rem;
-}
-
-.campus-place {
-  scroll-margin-top: 1rem;
-  border-color: #dce5ec;
-}
-
-.campus-place:target {
-  border-color: #007488;
-  background-color: #edf7f8;
-  outline: .125rem solid #007488;
+  outline: .125rem solid #00305d;
   outline-offset: .0625rem;
 }
 
+.campus-places {
+  display: grid;
+  column-gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+}
+
+.campus-place {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .75rem;
+  padding: .9rem 0;
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+  scroll-margin-top: 1rem;
+}
+
+.campus-place:target .campus-place-number {
+  color: var(--bs-body-color);
+}
+
 .campus-place-number {
-  color: #006d79;
-  font-size: .8rem;
+  color: var(--bs-primary);
+  font-size: .9rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.campus-place-content {
+  overflow-wrap: anywhere;
+}
+
+.campus-map-popup a {
+  color: #00305d;
+}
+
+@media (max-width: 35.99rem) {
+  .campus-place {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+  }
+
+  .campus-place-show {
+    grid-column: 2;
+    justify-self: start;
+  }
 }

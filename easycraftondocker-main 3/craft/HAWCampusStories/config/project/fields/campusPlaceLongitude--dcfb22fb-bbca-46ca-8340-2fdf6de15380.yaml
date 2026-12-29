@@ -1,0 +1,15 @@
+{
+  "columnSuffix": null,
+  "handle": "campusPlaceLongitude",
+  "name": "Längengrad",
+  "instructions": "Position auf der Straßenkarte als Dezimalzahl, z. B. 10.180978.",
+  "searchable": false,
+  "settings": {
+    "min": -180,
+    "max": 180,
+    "decimals": 6
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Number"
+}

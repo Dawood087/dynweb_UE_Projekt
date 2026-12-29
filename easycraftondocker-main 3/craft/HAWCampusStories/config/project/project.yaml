@@ -1,4 +1,4 @@
-dateModified: 1798560534
+dateModified: 1798561858
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,8 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    4755b4f1-78ec-4db8-a738-4e90d5305e8e: "Breitengrad"
+    dcfb22fb-bbca-46ca-8340-2fdf6de15380: "Längengrad"
     035e2148-ae61-4220-854b-41e9632b5b09: "Kartennummer"
     0966984c-d902-4a3d-abef-06a8115db3b7: "Position von links (%)"
     63292113-dcb2-46fc-b424-f0cbf172a30e: "Position von oben (%)"

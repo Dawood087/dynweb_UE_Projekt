@@ -1,0 +1,15 @@
+{
+  "columnSuffix": null,
+  "handle": "campusPlaceLatitude",
+  "name": "Breitengrad",
+  "instructions": "Position auf der Straßenkarte als Dezimalzahl, z. B. 54.333069.",
+  "searchable": false,
+  "settings": {
+    "min": -90,
+    "max": 90,
+    "decimals": 6
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Number"
+}
