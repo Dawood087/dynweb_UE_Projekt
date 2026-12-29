@@ -1,4 +1,4 @@
-dateModified: 1798558544
+dateModified: 1798560534
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,17 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    035e2148-ae61-4220-854b-41e9632b5b09: "Kartennummer"
+    0966984c-d902-4a3d-abef-06a8115db3b7: "Position von links (%)"
+    63292113-dcb2-46fc-b424-f0cbf172a30e: "Position von oben (%)"
+    b41473ff-f5b8-486e-b2c3-fa5bd247f2fb: "Kurzbeschreibung"
+    1cd734d3-4948-4e9d-9bb9-3687056f1b3b: "Einleitung"
+    91144608-01db-487f-b402-0b4f171ae249: "Kartenbild"
+    4f1ed841-e2ba-438d-b30b-1db0cb43561d: "Campus-Ort"
+    002e2390-333d-4996-a0ef-5b740f1c30b8: "Campus-Ort"
+    54826420-52ab-471b-860e-4e8bcc57d2f9: "Campus-Karte"
+    56ad3715-683a-402e-80fa-54a8e4ac12ce: "Campus-Orte"
+    2a1b3e05-2d3f-44f5-b5f0-4e40508b2cbd: "Campus-Karte"
     755fe224-e447-4f19-bd2e-cc80cb417b5a: "Campus-Hashtags"
     604f982d-6e36-4484-967d-4500caf83156: "Campus-Profil"
     9d0aa301-ac36-4d41-9ba1-c989f9c6229b: "Beitragstext"

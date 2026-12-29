@@ -1,0 +1,24 @@
+{
+  "defaultPlacement": "end",
+  "enableVersioning": true,
+  "entryTypes": [
+    {
+      "uid": "002e2390-333d-4996-a0ef-5b740f1c30b8"
+    }
+  ],
+  "handle": "campusPlaces",
+  "minAuthors": 1,
+  "maxAuthors": 1,
+  "name": "Campus-Orte",
+  "previewTargets": [],
+  "propagationMethod": "all",
+  "siteSettings": {
+    "817f2344-05ff-438d-ab29-1b68445a422b": {
+      "enabledByDefault": true,
+      "hasUrls": false,
+      "uriFormat": null,
+      "template": null
+    }
+  },
+  "type": "channel"
+}

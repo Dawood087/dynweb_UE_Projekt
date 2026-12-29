@@ -1,0 +1,88 @@
+{% extends "base.twig" %}
+
+{% block title %}{{ entry.title }} | HAW Campus Stories{% endblock %}
+{% block map_nav_class %} active{% endblock %}
+{% block extra_styles %}
+  <link rel="stylesheet" href="/assets/css/campus-map.css">
+{% endblock %}
+
+{% block content %}
+  {% set places = craft.entries().section('campusPlaces').orderBy('campusPlaceNumber ASC, title ASC').all() %}
+  {% set counts = {} %}
+  {% if places %}
+    {% set stories = craft.entries().section('campusStories')
+      .relatedTo({field: 'storyPlace', targetElement: places}).with(['storyPlace']).all() %}
+    {% for story in stories %}
+      {% set place = story.storyPlace.one() %}
+      {% if place %}
+        {% set key = 'place-' ~ place.id %}
+        {% set counts = counts|merge({(key): (counts[key] ?? 0) + 1}) %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% set mapImage = entry.campusMapGraphic.url ?? '/assets/design/campus-dietrichsdorf.png' %}
+
+  <main class="container py-4 py-lg-5 campus-map-page">
+    <header class="mb-4">
+      <h1 class="display-6 fw-bold text-primary mb-2">{{ entry.title }}</h1>
+      {% if entry.campusMapIntro %}
+        <p class="lead text-secondary mb-0">{{ entry.campusMapIntro }}</p>
+      {% endif %}
+    </header>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <figure class="card campus-map-figure border-0 shadow-sm mb-0">
+          <div class="campus-map-image">
+            <img class="d-block w-100" src="{{ mapImage }}" alt="Schematische Orientierungskarte des Campus Dietrichsdorf. Alle beschrifteten Orte findest du in der Ortsliste.">
+            {% for place in places %}
+              <a class="campus-map-pin"
+                 style="--pin-x: {{ place.campusPlaceX|number_format(2, '.', '') }}%; --pin-y: {{ place.campusPlaceY|number_format(2, '.', '') }}%;"
+                 href="#ort-{{ place.slug }}"
+                 aria-label="{{ place.campusPlaceNumber }} {{ place.title }}">
+                {{- '%02d'|format(place.campusPlaceNumber) -}}
+              </a>
+            {% endfor %}
+          </div>
+          <figcaption class="card-body d-flex flex-wrap gap-2 justify-content-between align-items-center small text-secondary">
+            <span>Schematische Karte zur Orientierung</span>
+            <a class="link-primary" href="https://www.haw-kiel.de/fileadmin/data/campus/images/lageplaene_haw_campus_campusalphabetisch.pdf">Offizieller HAW-Lageplan (PDF)</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="col-lg-4" aria-labelledby="campus-orte-heading">
+        <h2 class="h5 fw-bold text-primary mb-3" id="campus-orte-heading">Orte auf dem Campus</h2>
+        <div class="d-grid gap-2">
+          {% for place in places %}
+            {% set count = counts['place-' ~ place.id] ?? 0 %}
+            <article id="ort-{{ place.slug }}" class="card campus-place p-3" tabindex="-1">
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="campus-place-number" aria-hidden="true">{{ '%02d'|format(place.campusPlaceNumber) }}</span>
+                <h3 class="h6 fw-bold mb-1">{{ place.title }}</h3>
+              </div>
+              {% if place.campusPlaceDescription %}
+                <p class="small text-secondary mb-2">{{ place.campusPlaceDescription }}</p>
+              {% endif %}
+              {% if count %}
+                <a class="small fw-semibold link-primary align-self-start"
+                   href="/feed?ort={{ place.slug|url_encode }}">{{ count }} {{ count == 1 ? 'Beitrag' : 'Beiträge' }} anzeigen</a>
+              {% else %}
+                <span class="small text-secondary">Noch keine Beiträge</span>
+              {% endif %}
+            </article>
+          {% else %}
+            <p class="text-secondary">Aktuell sind keine Campus-Orte veröffentlicht.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock %}
+
+{% block footer_links %}
+  <a href="/start.php" class="text-white-50 text-decoration-none">Start</a>
+  <a href="/feed" class="text-white-50 text-decoration-none">Feed</a>
+  <a href="/events" class="text-white-50 text-decoration-none">Events</a>
+  <a href="/impressum.php" class="text-white-50 text-decoration-none">Impressum</a>
+{% endblock %}

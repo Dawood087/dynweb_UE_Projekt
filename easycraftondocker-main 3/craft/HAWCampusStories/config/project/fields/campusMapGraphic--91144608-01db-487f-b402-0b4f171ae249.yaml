@@ -1,0 +1,16 @@
+{
+  "columnSuffix": null,
+  "handle": "campusMapGraphic",
+  "instructions": "Optional. Die Markerpositionen beziehen sich auf die Breite und Höhe dieser Grafik.",
+  "name": "Kartenbild",
+  "searchable": false,
+  "settings": {
+    "types": [
+      "url",
+      "asset"
+    ]
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Link"
+}

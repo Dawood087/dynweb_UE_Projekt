@@ -1,0 +1,15 @@
+{
+  "columnSuffix": null,
+  "handle": "campusPlaceNumber",
+  "instructions": "Eindeutige Nummer für diesen Ort auf der Campus-Karte.",
+  "name": "Kartennummer",
+  "searchable": false,
+  "settings": {
+    "min": 1,
+    "max": 99,
+    "decimals": 0
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Number"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Campus-Karte",
+  "handle": "campusMapOverview",
+  "hasTitleField": true,
+  "titleFormat": null,
+  "showSlugField": true,
+  "showStatusField": true,
+  "titleTranslationMethod": "site",
+  "slugTranslationMethod": "site",
+  "uiLabelFormat": "{title}",
+  "fieldLayouts": {
+    "22bcf98f-960f-461f-9241-00acf7f8a12e": {
+      "tabs": [
+        {
+          "name": "Inhalt",
+          "uid": "7aad8c94-d1d5-410a-9d61-4ae172e68181",
+          "elements": [
+            {
+              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
+              "uid": "f65b7606-3581-4039-a4e5-88b5e94499df",
+              "required": true,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "dea221e6-648b-4ee3-be20-e6866d10b2ea",
+              "fieldUid": "1cd734d3-4948-4e9d-9bb9-3687056f1b3b",
+              "required": false,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "5639ac5b-a706-43af-a16b-22b272e0fc31",
+              "fieldUid": "91144608-01db-487f-b402-0b4f171ae249",
+              "required": false,
+              "width": 100
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

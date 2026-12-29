@@ -55,6 +55,13 @@
               "fieldUid": "b9ec9b66-1273-4ae3-826d-4dd30866cb42",
               "required": false,
               "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "5dafa39e-78ee-44ff-9e34-49478d565227",
+              "fieldUid": "4f1ed841-e2ba-438d-b30b-1db0cb43561d",
+              "required": false,
+              "width": 100
             }
           ]
         }

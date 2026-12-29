@@ -1,0 +1,29 @@
+{
+  "defaultPlacement": "end",
+  "enableVersioning": true,
+  "entryTypes": [
+    {
+      "uid": "54826420-52ab-471b-860e-4e8bcc57d2f9"
+    }
+  ],
+  "handle": "campusMapPage",
+  "minAuthors": 1,
+  "maxAuthors": 1,
+  "name": "Campus-Karte",
+  "previewTargets": [
+    {
+      "label": "Primary entry page",
+      "urlFormat": "{url}"
+    }
+  ],
+  "propagationMethod": "all",
+  "siteSettings": {
+    "817f2344-05ff-438d-ab29-1b68445a422b": {
+      "enabledByDefault": true,
+      "hasUrls": true,
+      "uriFormat": "campus-karte",
+      "template": "campus-map"
+    }
+  },
+  "type": "single"
+}

@@ -1,7 +1,7 @@
 <?php
 
 $filters = [];
-foreach (['user', 'tag', 'q'] as $name) {
+foreach (['user', 'tag', 'q', 'ort'] as $name) {
     $value = $_GET[$name] ?? null;
     if (is_string($value) && $value !== '') {
         $filters[$name] = $value;

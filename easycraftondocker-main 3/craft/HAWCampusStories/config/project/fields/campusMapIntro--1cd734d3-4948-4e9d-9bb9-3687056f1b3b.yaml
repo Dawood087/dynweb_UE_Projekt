@@ -1,0 +1,14 @@
+{
+  "columnSuffix": null,
+  "handle": "campusMapIntro",
+  "instructions": null,
+  "name": "Einleitung",
+  "searchable": false,
+  "settings": {
+    "multiline": true,
+    "initialRows": 3
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\PlainText"
+}

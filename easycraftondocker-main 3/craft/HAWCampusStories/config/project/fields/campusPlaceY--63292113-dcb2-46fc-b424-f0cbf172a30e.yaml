@@ -1,0 +1,15 @@
+{
+  "columnSuffix": null,
+  "handle": "campusPlaceY",
+  "instructions": null,
+  "name": "Position von oben (%)",
+  "searchable": false,
+  "settings": {
+    "min": 0,
+    "max": 100,
+    "decimals": 2
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Number"
+}

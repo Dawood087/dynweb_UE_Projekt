@@ -6,6 +6,9 @@
 {% set userInput = request.getQueryParam('user', '') %}
 {% set tagInput = request.getQueryParam('tag', '') %}
 {% set searchInput = request.getQueryParam('q', '') %}
+{% set placeInput = request.getQueryParam('ort', '') %}
+{% set activePlaceSlug = placeInput is iterable ? '' : placeInput|trim|slice(0, 100) %}
+{% set activePlace = activePlaceSlug matches '/^[a-z0-9-]+$/' ? craft.entries().section('campusPlaces').slug(activePlaceSlug).one() : null %}
 {% set activeUser = userInput is iterable ? '' : userInput|trim|slice(0, 80) %}
 {% set activeTag = tagInput is iterable ? '' : tagInput|trim|slice(0, 80) %}
 {% set search = searchInput is iterable ? '' : searchInput|trim|slice(0, 120) %}
@@ -17,10 +20,11 @@
 {% set allTags = {} %}
 {% set taggedCounts = true %}
 {% set stories = craft.entries().section('campusStories')
-    .orderBy('postDate DESC, id DESC').with(['storyAuthor', 'storyTags']).all() %}
+    .orderBy('postDate DESC, id DESC').with(['storyAuthor', 'storyTags', 'storyPlace']).all() %}
 
 {% for story in stories %}
   {% set author = story.storyAuthor.one() %}
+  {% set place = story.storyPlace.one() %}
   {% set username = author.profileUsername|default('') %}
   {% set realName = author.title|default('Campus Stories') %}
   {% set authorImage = author.profileImageUrl.url ?? '' %}
@@ -41,13 +45,15 @@
   {% set matchesUser = activeUser is empty or activeUser|lower == username|lower %}
   {% set matchesTag = activeTag is empty or activeTag|lower in tagNames|map(tag => tag|lower) %}
   {% set searchableText = ([story.storyBody, username, realName]|merge(tagNames))|join(' ')|lower %}
-  {% if posts|length < 10 and matchesUser and matchesTag and (needle is empty or needle in searchableText) %}
+  {% set matchesPlace = activePlaceSlug is empty or (place and place.slug == activePlaceSlug) %}
+  {% if posts|length < 10 and matchesUser and matchesTag and matchesPlace and (needle is empty or needle in searchableText) %}
     {% set posts = posts|merge([{
       post_id: story.id,
       username: username,
       user_realname: realName,
       author_image_url: authorImage,
       post_text: story.storyBody,
+      place: place,
       media_url: story.storyMedia.url ?? '',
       poster_url: story.storyPoster.url ?? '',
       tag_names: tagNames

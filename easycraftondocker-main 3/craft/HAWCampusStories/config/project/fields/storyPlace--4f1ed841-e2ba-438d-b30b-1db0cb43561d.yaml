@@ -1,0 +1,16 @@
+{
+  "columnSuffix": null,
+  "handle": "storyPlace",
+  "instructions": "Optional. Wähle den Ort, auf den sich der Beitrag inhaltlich bezieht.",
+  "name": "Campus-Ort",
+  "searchable": false,
+  "settings": {
+    "sources": [
+      "section:56ad3715-683a-402e-80fa-54a8e4ac12ce"
+    ],
+    "maxRelations": 1
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Entries"
+}
