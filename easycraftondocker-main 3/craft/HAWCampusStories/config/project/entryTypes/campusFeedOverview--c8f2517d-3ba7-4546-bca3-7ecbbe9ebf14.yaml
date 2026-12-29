@@ -1,0 +1,29 @@
+{
+  "name": "Campus-Feed",
+  "handle": "campusFeedOverview",
+  "hasTitleField": true,
+  "titleFormat": null,
+  "showSlugField": true,
+  "showStatusField": true,
+  "titleTranslationMethod": "site",
+  "slugTranslationMethod": "site",
+  "uiLabelFormat": "{title}",
+  "fieldLayouts": {
+    "33441591-2355-486c-86d5-0884161a9ff8": {
+      "tabs": [
+        {
+          "name": "Inhalt",
+          "uid": "a597c48c-76a8-4549-973b-cf4ca2522b41",
+          "elements": [
+            {
+              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
+              "uid": "a0b4629e-eeb0-4156-bf7e-5603487e0980",
+              "required": true,
+              "width": 100
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

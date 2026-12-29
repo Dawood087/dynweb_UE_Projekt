@@ -1,0 +1,64 @@
+{
+  "name": "Campus-Beitrag",
+  "handle": "campusStory",
+  "hasTitleField": true,
+  "titleFormat": null,
+  "showSlugField": true,
+  "showStatusField": true,
+  "titleTranslationMethod": "site",
+  "slugTranslationMethod": "site",
+  "uiLabelFormat": "{title}",
+  "fieldLayouts": {
+    "62b3a40e-086f-47a1-8ee3-92daddb57805": {
+      "tabs": [
+        {
+          "name": "Inhalt",
+          "uid": "913c440c-fdd6-4403-8ce3-8945838b5f4c",
+          "elements": [
+            {
+              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
+              "uid": "4745db7b-a3c0-4693-a0f0-544f1b8dfaf5",
+              "required": true,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "8737a484-71e6-4609-a9f8-78b17245c531",
+              "fieldUid": "604f982d-6e36-4484-967d-4500caf83156",
+              "required": true,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "b3527a1e-9f88-4018-bad3-8ee923e69c35",
+              "fieldUid": "9d0aa301-ac36-4d41-9ba1-c989f9c6229b",
+              "required": true,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "a6d7e7a7-c470-44c9-a3f4-0ca524dabce2",
+              "fieldUid": "08a0d832-4cce-4ceb-b091-5f0f8434d059",
+              "required": false,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "1541e5c4-e03f-4118-89a3-ffb5c9e02e1d",
+              "fieldUid": "bd14dda5-9e13-4537-9f58-404b2bc747f4",
+              "required": false,
+              "width": 100
+            },
+            {
+              "type": "craft\\fieldlayoutelements\\CustomField",
+              "uid": "627b29eb-8285-431b-80a5-004e4d930cb2",
+              "fieldUid": "b9ec9b66-1273-4ae3-826d-4dd30866cb42",
+              "required": false,
+              "width": 100
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

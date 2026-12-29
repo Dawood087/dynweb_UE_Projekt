@@ -1,4 +1,4 @@
-dateModified: 1798556452
+dateModified: 1798558544
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,16 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    755fe224-e447-4f19-bd2e-cc80cb417b5a: "Campus-Hashtags"
+    604f982d-6e36-4484-967d-4500caf83156: "Campus-Profil"
+    9d0aa301-ac36-4d41-9ba1-c989f9c6229b: "Beitragstext"
+    08a0d832-4cce-4ceb-b091-5f0f8434d059: "Video oder Bild"
+    bd14dda5-9e13-4537-9f58-404b2bc747f4: "Vorschaubild"
+    b9ec9b66-1273-4ae3-826d-4dd30866cb42: "Hashtags"
+    37dc7514-e8c0-40ca-a66c-f246058c5ec3: "Campus-Beitrag"
+    c8f2517d-3ba7-4546-bca3-7ecbbe9ebf14: "Campus-Feed"
+    7c2da6d0-9b1f-4e36-bfb4-bf741c7a9501: "Campus Stories"
+    95dd70a9-2ebb-4fd7-aa2c-119b9264956c: "Campus Feed"
     ef746fbe-6c6a-49b2-9ef9-edd4852a4965: "Benutzername"
     e4fbe70d-efd8-408b-a7d6-ab511b05bd1b: "Profilbild (URL)"
     45ebef81-1750-487b-953e-c817d9de1b7d: "Rolle"

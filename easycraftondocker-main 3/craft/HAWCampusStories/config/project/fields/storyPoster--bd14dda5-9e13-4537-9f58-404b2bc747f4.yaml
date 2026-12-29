@@ -1,0 +1,16 @@
+{
+  "columnSuffix": null,
+  "handle": "storyPoster",
+  "instructions": "Wird vor dem Abspielen eines Videos angezeigt.",
+  "name": "Vorschaubild",
+  "searchable": false,
+  "settings": {
+    "types": [
+      "url",
+      "asset"
+    ]
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Link"
+}

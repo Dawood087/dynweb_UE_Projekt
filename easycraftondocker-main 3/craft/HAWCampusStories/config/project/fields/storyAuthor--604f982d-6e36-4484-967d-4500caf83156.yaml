@@ -1,0 +1,17 @@
+{
+  "columnSuffix": null,
+  "handle": "storyAuthor",
+  "instructions": null,
+  "name": "Campus-Profil",
+  "searchable": false,
+  "settings": {
+    "sources": [
+      "section:c4658858-8e8b-43aa-8bdb-e1d5c3df801e"
+    ],
+    "minRelations": 1,
+    "maxRelations": 1
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Entries"
+}

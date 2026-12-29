@@ -1,0 +1,13 @@
+{
+  "columnSuffix": null,
+  "handle": "storyTags",
+  "instructions": null,
+  "name": "Hashtags",
+  "searchable": true,
+  "settings": {
+    "source": "taggroup:755fe224-e447-4f19-bd2e-cc80cb417b5a"
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Tags"
+}

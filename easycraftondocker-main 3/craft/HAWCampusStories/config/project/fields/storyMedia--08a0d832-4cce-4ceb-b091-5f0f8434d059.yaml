@@ -1,0 +1,16 @@
+{
+  "columnSuffix": null,
+  "handle": "storyMedia",
+  "instructions": "Direkte MP4- oder Bildadresse eingeben oder eine Craft-Datei auswählen.",
+  "name": "Video oder Bild",
+  "searchable": false,
+  "settings": {
+    "types": [
+      "url",
+      "asset"
+    ]
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\Link"
+}

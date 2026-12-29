@@ -1,0 +1,14 @@
+{
+  "columnSuffix": null,
+  "handle": "storyBody",
+  "instructions": null,
+  "name": "Beitragstext",
+  "searchable": true,
+  "settings": {
+    "multiline": true,
+    "initialRows": 5
+  },
+  "translationKeyFormat": null,
+  "translationMethod": "none",
+  "type": "craft\\fields\\PlainText"
+}

@@ -1,0 +1,29 @@
+{
+  "defaultPlacement": "end",
+  "enableVersioning": true,
+  "entryTypes": [
+    {
+      "uid": "c8f2517d-3ba7-4546-bca3-7ecbbe9ebf14"
+    }
+  ],
+  "handle": "campusFeedPage",
+  "minAuthors": 1,
+  "maxAuthors": 1,
+  "name": "Campus Feed",
+  "previewTargets": [
+    {
+      "label": "Primary entry page",
+      "urlFormat": "{url}"
+    }
+  ],
+  "propagationMethod": "all",
+  "siteSettings": {
+    "817f2344-05ff-438d-ab29-1b68445a422b": {
+      "enabledByDefault": true,
+      "hasUrls": true,
+      "uriFormat": "feed",
+      "template": "feed"
+    }
+  },
+  "type": "single"
+}

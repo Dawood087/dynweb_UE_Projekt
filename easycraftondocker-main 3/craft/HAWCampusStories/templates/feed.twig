@@ -1,0 +1,58 @@
+{% extends "social.twig" %}
+
+{% set feedPath = '/feed' %}
+{% set feedTitle = entry.title %}
+{% set request = craft.app.request %}
+{% set userInput = request.getQueryParam('user', '') %}
+{% set tagInput = request.getQueryParam('tag', '') %}
+{% set searchInput = request.getQueryParam('q', '') %}
+{% set activeUser = userInput is iterable ? '' : userInput|trim|slice(0, 80) %}
+{% set activeTag = tagInput is iterable ? '' : tagInput|trim|slice(0, 80) %}
+{% set search = searchInput is iterable ? '' : searchInput|trim|slice(0, 120) %}
+{% set needle = search|trim('@#', 'left')|lower %}
+
+{% set posts = [] %}
+{% set recentPosters = [] %}
+{% set recentUserIds = [] %}
+{% set allTags = {} %}
+{% set taggedCounts = true %}
+{% set stories = craft.entries().section('campusStories')
+    .orderBy('postDate DESC, id DESC').with(['storyAuthor', 'storyTags']).all() %}
+
+{% for story in stories %}
+  {% set author = story.storyAuthor.one() %}
+  {% set username = author.profileUsername|default('') %}
+  {% set realName = author.title|default('Campus Stories') %}
+  {% set authorImage = author.profileImageUrl.url ?? '' %}
+  {% set tagNames = story.storyTags.all()|map(tag => tag.title) %}
+
+  {% for tag in tagNames %}
+    {% set key = '#' ~ tag %}
+    {% set allTags = allTags|merge({(key): (allTags[key] ?? 0) + 1}) %}
+  {% endfor %}
+
+  {% if username and author.id not in recentUserIds and recentPosters|length < 5 %}
+    {% set recentUserIds = recentUserIds|merge([author.id]) %}
+    {% set recentPosters = recentPosters|merge([{
+      username: username, user_realname: realName, author_image_url: authorImage
+    }]) %}
+  {% endif %}
+
+  {% set matchesUser = activeUser is empty or activeUser|lower == username|lower %}
+  {% set matchesTag = activeTag is empty or activeTag|lower in tagNames|map(tag => tag|lower) %}
+  {% set searchableText = ([story.storyBody, username, realName]|merge(tagNames))|join(' ')|lower %}
+  {% if posts|length < 10 and matchesUser and matchesTag and (needle is empty or needle in searchableText) %}
+    {% set posts = posts|merge([{
+      post_id: story.id,
+      username: username,
+      user_realname: realName,
+      author_image_url: authorImage,
+      post_text: story.storyBody,
+      media_url: story.storyMedia.url ?? '',
+      poster_url: story.storyPoster.url ?? '',
+      tag_names: tagNames
+    }]) %}
+  {% endif %}
+{% endfor %}
+
+{% set topTags = allTags|sort((a, b) => b <=> a)|slice(0, 5, true) %}

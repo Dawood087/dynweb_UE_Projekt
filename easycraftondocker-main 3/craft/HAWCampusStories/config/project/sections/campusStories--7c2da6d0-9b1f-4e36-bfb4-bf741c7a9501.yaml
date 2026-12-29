@@ -1,0 +1,24 @@
+{
+  "defaultPlacement": "end",
+  "enableVersioning": true,
+  "entryTypes": [
+    {
+      "uid": "37dc7514-e8c0-40ca-a66c-f246058c5ec3"
+    }
+  ],
+  "handle": "campusStories",
+  "minAuthors": 1,
+  "maxAuthors": 1,
+  "name": "Campus Stories",
+  "previewTargets": [],
+  "propagationMethod": "all",
+  "siteSettings": {
+    "817f2344-05ff-438d-ab29-1b68445a422b": {
+      "enabledByDefault": true,
+      "hasUrls": false,
+      "uriFormat": null,
+      "template": null
+    }
+  },
+  "type": "channel"
+}
