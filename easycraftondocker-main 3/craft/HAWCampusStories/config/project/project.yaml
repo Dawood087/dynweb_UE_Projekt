@@ -1,4 +1,4 @@
-dateModified: 1798714960
+dateModified: 1798716232
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,30 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    1d64ae92-eaed-48ac-8796-6344ad68337e: Teamfoto # Teamfoto
+    4a8aaf2d-ba39-47a4-8ea2-621d8fec294d: Antwort # Antwort
+    4a691c04-e74a-493b-9987-7884a9ed1ffc: Nachricht # Nachricht
+    047b8462-1b19-4e86-b3d2-80cc43b2d4a9: 'Kurzer Steckbrief' # Kurzer Steckbrief
+    66edf0e7-000a-4749-8307-9249f7766207: FAQ # FAQ
+    83cbf19c-5642-4b9b-a281-82cc6f28f6e4: Team # Team
+    89bd867b-c6a3-4e83-a3c1-fcb153af51e2: FAQ-Frage # FAQ-Frage
+    989fb466-08cb-4ff3-9216-01cefb2ba65d: 'E-Mail für die Antwort' # E-Mail für die Antwort
+    2506bbec-9d3c-44d8-b36c-47b246791aaf: Teammitglied # Teammitglied
+    5098b1e8-578d-4c5b-9a11-a57777526109: Kontaktanfrage # Kontaktanfrage
+    6032b5e8-858a-4a28-ad7d-ca9ba17389a5: 'Bestätigung nach dem Absenden' # Bestätigung nach dem Absenden
+    204900e6-4a7f-456c-bfcc-c94072202de0: Kontakt # Kontakt
+    a7b51b15-ca78-4fc6-bb7f-60205af1ddb7: Kontakt # Kontakt
+    a66b430d-c69b-4725-80d0-1c58c5ea95e9: FAQ # FAQ
+    c8861a42-a0a7-45f9-9540-1669a9682acd: 'Einleitung der Seite' # Einleitung der Seite
+    d7483172-0518-4e15-ab25-896652b27e9b: Team # Team
+    dda25311-6842-4e9c-898f-1e43dbe72f66: Teammitglieder # Teammitglieder
+    df71fd3d-ab7c-4931-9f8c-0e13fdc600c4: Kontaktanfragen # Kontaktanfragen
+    e0505e4f-8dcd-471b-bcab-4d0c80bafbee: 'Häufige Fragen' # Häufige Fragen
+    e4dce0a1-e269-4540-b922-d3bb97eaf20c: 'Text auf dem Absenden-Button' # Text auf dem Absenden-Button
+    e7955182-9cd4-4eb8-8c09-5a0f57743c00: 'Hinweis zum Formular' # Hinweis zum Formular
+    ecdc981e-300f-4611-95a6-f19a43741ad4: 'Name der anfragenden Person' # Name der anfragenden Person
+    eea854b9-a150-4506-b0d0-20b862718997: 'Weiterführender Link' # Weiterführender Link
+    fdd999d6-945c-4303-a306-dde462c62b38: Campus-Profil # Campus-Profil
     1f97f00d-6bdf-4a0a-8008-75db0e714eff: 'Überschrift der Kontaktkarte' # Überschrift der Kontaktkarte
     4b4adb73-29fb-4b87-afe4-9501806daca0: 'Verantwortliche Personen' # Verantwortliche Personen
     4e49ab70-433a-484b-aedb-a0de70717bcf: Beispielbeitrag # Beispielbeitrag

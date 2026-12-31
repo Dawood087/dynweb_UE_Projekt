@@ -39,8 +39,12 @@
               <h2 class="h4 fw-bold text-primary mb-3">{{ entry.legalContactHeading }}</h2>
               <p class="mb-3 text-muted">{{ entry.legalContactText|nl2br }}</p>
               <div class="d-grid gap-2">
+                {% set contact = craft.entries().section('kontakt').one() %}
+                {% if contact %}
+                  <a href="{{ contact.url }}" class="btn btn-primary">{{ contact.title }} aufnehmen</a>
+                {% endif %}
                 {% if entry.legalContactLink %}
-                  <a href="{{ entry.legalContactLink.url }}" class="btn btn-primary">{{ entry.legalContactLink.label }}</a>
+                  <a href="{{ entry.legalContactLink.url }}" class="btn btn-outline-primary">{{ entry.legalContactLink.label }}</a>
                 {% endif %}
                 {% if entry.legalBackLink %}
                   <a href="{{ entry.legalBackLink.url }}" class="btn btn-outline-primary">{{ entry.legalBackLink.label }}</a>

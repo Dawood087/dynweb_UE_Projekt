@@ -1,0 +1,54 @@
+{% extends "base.twig" %}
+
+{% if entry is not defined %}{% exit 404 %}{% endif %}
+
+{% block title %}{{ entry.title }} – HAW Campus Stories{% endblock %}
+{% block more_nav_class %} active{% endblock %}
+
+{% block content %}
+  <main class="container py-5">
+    <div class="col-lg-10 col-xl-9 mx-auto">
+      <header class="mb-4">
+        <h1 class="fw-bold text-primary mb-3">{{ entry.title }}</h1>
+        {% if entry.communityIntro %}
+          <p class="lead text-secondary mb-0">{{ entry.communityIntro|nl2br }}</p>
+        {% endif %}
+      </header>
+
+      <div class="row g-4 justify-content-center">
+        {% for member in entry.teamMembers.all() %}
+          {% set photo = member.teamPhoto.one() %}
+          {% set profile = member.teamProfile.one() %}
+          {% set names = member.title|split(' ') %}
+          <div class="col-md-6">
+            <article class="card h-100 border-0 shadow-sm">
+              <div class="card-body d-flex flex-column align-items-center p-4">
+                {% if photo %}
+                  <img class="custom_profile_avatar rounded-circle" src="{{ photo.url }}" alt="{{ photo.alt ?? '' }}">
+                {% elseif profile and profile.profileImageUrl %}
+                  {% include "_profileAvatar.twig" with {person: profile} only %}
+                {% else %}
+                  <div class="custom_profile_avatar rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center"
+                       aria-hidden="true">
+                    <span class="fs-1 fw-bold">{{ names|first|first|upper }}{% if names|length > 1 %}{{ names|last|first|upper }}{% endif %}</span>
+                  </div>
+                {% endif %}
+                <h2 class="h4 text-primary fw-bold text-center mt-3 mb-2">{{ member.title }}</h2>
+                <p class="text-break mb-4">{{ member.teamBio|nl2br }}</p>
+                {% if member.communityLink %}
+                  <a class="btn btn-outline-primary mt-auto" href="{{ member.communityLink.url }}">{{ member.communityLink.label }}</a>
+                {% endif %}
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if entry.communityLink %}
+        <div class="text-center mt-4">
+          <a class="btn btn-primary" href="{{ entry.communityLink.url }}">{{ entry.communityLink.label }}</a>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}

@@ -1,0 +1,16 @@
+columnSuffix: null
+handle: contactMessage
+instructions: null
+name: Nachricht
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 3000
+  code: false
+  initialRows: 7
+  multiline: true
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

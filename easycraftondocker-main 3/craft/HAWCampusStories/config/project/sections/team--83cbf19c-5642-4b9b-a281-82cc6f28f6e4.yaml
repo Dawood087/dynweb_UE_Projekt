@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: d7483172-0518-4e15-ab25-896652b27e9b # Team
+handle: team
+maxAuthors: 1
+minAuthors: 1
+name: Team
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  817f2344-05ff-438d-ab29-1b68445a422b: # HAWCampusStories
+    enabledByDefault: true
+    hasUrls: true
+    template: team
+    uriFormat: team
+type: single

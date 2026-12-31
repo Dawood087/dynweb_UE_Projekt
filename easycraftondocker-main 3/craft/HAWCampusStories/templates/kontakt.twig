@@ -1,0 +1,67 @@
+{% extends "base.twig" %}
+
+{% if entry is not defined %}{% exit 404 %}{% endif %}
+
+{% block title %}{{ entry.title }} – HAW Campus Stories{% endblock %}
+{% block more_nav_class %} active{% endblock %}
+
+{% block content %}
+  <main class="container py-5">
+    <div class="col-lg-9 col-xl-8 mx-auto">
+      <header class="mb-4">
+        <h1 class="fw-bold text-primary mb-3">{{ entry.title }}</h1>
+        {% if entry.communityIntro %}
+          <p class="lead text-secondary mb-0">{{ entry.communityIntro|nl2br }}</p>
+        {% endif %}
+      </header>
+
+      {% if craft.app.session.getFlash('contactReceived') %}
+        <div class="alert alert-success" role="status">{{ entry.contactConfirmation|default('Vielen Dank für deine Nachricht!')|nl2br }}</div>
+      {% endif %}
+
+      <form class="card border-0 shadow-sm p-4" method="post" action="{{ entry.url }}">
+        {{ csrfInput() }}
+        {{ actionInput('kontakt/senden') }}
+        <div hidden>
+          <label for="website">Dieses Feld bitte leer lassen</label>
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        {% if formErrors|default([]) %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in formErrors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold" for="sender">Name <span class="fw-normal text-secondary">(optional)</span></label>
+            <input class="form-control" id="sender" name="sender" autocomplete="name" maxlength="80"
+                   value="{{ formValues.sender ?? '' }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold" for="email">E-Mail-Adresse</label>
+            <input class="form-control" type="email" id="email" name="email" autocomplete="email" maxlength="254"
+                   value="{{ formValues.email ?? '' }}" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold" for="subject">Betreff</label>
+            <input class="form-control" id="subject" name="subject" maxlength="100" required
+                   value="{{ formValues.subject ?? '' }}">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold" for="message">Nachricht</label>
+            <textarea class="form-control" rows="5" id="message" name="message" maxlength="3000" required>{{ formValues.message ?? '' }}</textarea>
+          </div>
+        </div>
+        {% if entry.contactHint %}
+          <p class="small text-muted mt-3 mb-0">{{ entry.contactHint|nl2br }}</p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-3 align-items-center mt-4">
+          <button type="submit" class="btn btn-primary">{{ entry.contactSubmitLabel|default('Nachricht senden') }}</button>
+          <a class="text-primary" href="/faq">Häufige Fragen</a>
+        </div>
+      </form>
+    </div>
+  </main>
+{% endblock %}

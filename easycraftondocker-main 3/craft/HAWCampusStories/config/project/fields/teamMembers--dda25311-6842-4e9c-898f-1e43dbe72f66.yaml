@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: teamMembers
+instructions: null
+name: Teammitglieder
+searchable: false
+settings:
+  createButtonLabel: 'Steckbrief hinzufügen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 2506bbec-9d3c-44d8-b36c-47b246791aaf # Teammitglied
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

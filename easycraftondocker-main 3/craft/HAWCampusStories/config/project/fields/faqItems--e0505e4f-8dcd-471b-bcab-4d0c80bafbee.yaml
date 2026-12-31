@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: faqItems
+instructions: null
+name: 'Häufige Fragen'
+searchable: false
+settings:
+  createButtonLabel: 'Frage hinzufügen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 89bd867b-c6a3-4e83-a3c1-fcb153af51e2 # FAQ-Frage
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

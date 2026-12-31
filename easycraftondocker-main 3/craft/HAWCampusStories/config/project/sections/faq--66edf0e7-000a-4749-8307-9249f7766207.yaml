@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: a66b430d-c69b-4725-80d0-1c58c5ea95e9 # FAQ
+handle: faq
+maxAuthors: 1
+minAuthors: 1
+name: FAQ
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  817f2344-05ff-438d-ab29-1b68445a422b: # HAWCampusStories
+    enabledByDefault: true
+    hasUrls: true
+    template: faq
+    uriFormat: faq
+type: single

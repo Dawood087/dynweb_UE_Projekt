@@ -1,0 +1,47 @@
+{% extends "base.twig" %}
+
+{% if entry is not defined %}{% exit 404 %}{% endif %}
+
+{% block title %}{{ entry.title }} – HAW Campus Stories{% endblock %}
+{% block more_nav_class %} active{% endblock %}
+
+{% block content %}
+  <main class="container py-5">
+    <div class="col-lg-10 col-xl-9 mx-auto">
+      <header class="mb-4">
+        <h1 class="fw-bold text-primary mb-3">{{ entry.title }}</h1>
+        {% if entry.communityIntro %}
+          <p class="lead text-secondary mb-0">{{ entry.communityIntro|nl2br }}</p>
+        {% endif %}
+      </header>
+
+      <div class="accordion shadow-sm" id="faq">
+        {% for item in entry.faqItems.all() %}
+          <section class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button fw-bold text-primary py-3{% if not loop.first %} collapsed{% endif %}"
+                      type="button" data-bs-toggle="collapse" data-bs-target="#antwort-{{ item.id }}"
+                      aria-expanded="{{ loop.first ? 'true' : 'false' }}" aria-controls="antwort-{{ item.id }}">
+                {{ item.title }}
+              </button>
+            </h2>
+            <div class="accordion-collapse collapse{% if loop.first %} show{% endif %}" id="antwort-{{ item.id }}" data-bs-parent="#faq">
+              <div class="accordion-body">
+                <p class="mb-0 text-break">{{ item.faqAnswer|nl2br }}</p>
+                {% if item.communityLink %}
+                  <a class="d-inline-block mt-2 text-primary" href="{{ item.communityLink.url }}">{{ item.communityLink.label }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+
+      {% if entry.communityLink %}
+        <div class="text-center mt-4">
+          <a class="btn btn-primary" href="{{ entry.communityLink.url }}">{{ entry.communityLink.label }}</a>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}

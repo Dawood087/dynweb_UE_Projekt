@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: false
+entryTypes:
+  -
+    uid: 5098b1e8-578d-4c5b-9a11-a57777526109 # Kontaktanfrage
+handle: contactRequests
+maxAuthors: 1
+minAuthors: 0
+name: Kontaktanfragen
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  817f2344-05ff-438d-ab29-1b68445a422b: # HAWCampusStories
+    enabledByDefault: false
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: channel

@@ -23,6 +23,14 @@
             <li class="nav-item"><a class="nav-link{% block events_nav_class %}{% endblock %}" href="/events">Events</a></li>
             <li class="nav-item"><a class="nav-link{% block map_nav_class %}{% endblock %}" href="/campus-karte">Campus-Karte</a></li>
             <li class="nav-item"><a class="nav-link{% block style_guide_nav_class %}{% endblock %}" href="/style-guide">Style Guide</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle{% block more_nav_class %}{% endblock %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Mehr</button>
+              <ul class="dropdown-menu dropdown-menu-lg-end">
+                <li><a class="dropdown-item" href="/faq">FAQ</a></li>
+                <li><a class="dropdown-item" href="/team">Team</a></li>
+                <li><a class="dropdown-item" href="/kontakt">Kontakt</a></li>
+              </ul>
+            </li>
           </ul>
         </div>
       </div>
@@ -33,13 +41,16 @@
     <footer class="bg-dark text-white py-4 {% block footer_spacing %}mt-4{% endblock %}">
       <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
         <span>© 2026 HAW Campus Stories</span>
-        <div class="d-flex flex-wrap gap-3">
+        <div class="d-flex flex-wrap gap-3 small">
           <a href="/" class="text-white-50 text-decoration-none">Start</a>
           <a href="/feed" class="text-white-50 text-decoration-none">Feed</a>
           <a href="/profile" class="text-white-50 text-decoration-none">Profil</a>
           <a href="/events" class="text-white-50 text-decoration-none">Events</a>
           <a href="/campus-karte" class="text-white-50 text-decoration-none">Campus-Karte</a>
           <a href="/style-guide" class="text-white-50 text-decoration-none">Style Guide</a>
+          <a href="/faq" class="text-white-50 text-decoration-none">FAQ</a>
+          <a href="/team" class="text-white-50 text-decoration-none">Team</a>
+          <a href="/kontakt" class="text-white-50 text-decoration-none">Kontakt</a>
           <a href="/impressum" class="text-white-50 text-decoration-none">Impressum</a>
         </div>
       </div>

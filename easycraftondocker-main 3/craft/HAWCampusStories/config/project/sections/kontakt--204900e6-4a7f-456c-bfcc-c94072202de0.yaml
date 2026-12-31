@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: a7b51b15-ca78-4fc6-bb7f-60205af1ddb7 # Kontakt
+handle: kontakt
+maxAuthors: 1
+minAuthors: 1
+name: Kontakt
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  817f2344-05ff-438d-ab29-1b68445a422b: # HAWCampusStories
+    enabledByDefault: true
+    hasUrls: true
+    template: kontakt
+    uriFormat: kontakt
+type: single
