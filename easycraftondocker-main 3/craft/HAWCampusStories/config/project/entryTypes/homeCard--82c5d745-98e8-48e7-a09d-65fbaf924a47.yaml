@@ -1,0 +1,88 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  8ef3812a-9769-4e23-a81d-28454c2638f2:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 8bca3827-ac10-46ea-926c-b907ebdfc0f8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 76692018-77cc-4814-b389-5606e40f0223 # Symbol
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c1c6f15e-c55c-4799-8c37-66737bd53c43
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d2beee35-c30b-4de0-9aed-69dcd078da2e # Beschreibung der Karte oder Folie
+            handle: null
+            instructions: null
+            label: Beschreibung
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3f9f3087-1ed4-4601-905a-6edc8085904b
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: b78b5e26-9fcd-4975-b457-0c6873f877ee
+        userCondition: null
+    thumbFieldKey: null
+handle: homeCard
+hasTitleField: true
+icon: null
+name: Infokarte
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

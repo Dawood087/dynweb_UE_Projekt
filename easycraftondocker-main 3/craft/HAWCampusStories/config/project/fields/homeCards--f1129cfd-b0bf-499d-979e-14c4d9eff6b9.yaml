@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: homeCards
+instructions: null
+name: Infokarten
+searchable: false
+settings:
+  createButtonLabel: 'Karte hinzufügen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 82c5d745-98e8-48e7-a09d-65fbaf924a47 # Infokarte
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

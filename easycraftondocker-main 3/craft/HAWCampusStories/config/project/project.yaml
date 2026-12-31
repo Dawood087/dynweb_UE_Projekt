@@ -1,4 +1,4 @@
-dateModified: 1798561858
+dateModified: 1798713473
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,24 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    3af43ff4-7738-4b30-a392-d5cfd046ad5f: 'Bild der Startseite' # Bild der Startseite
+    5a9c4c65-9040-4c77-94ae-b294e2b2eb02: Home # Home
+    12eb8c83-86b0-4b0c-af9c-2c2248c9a5b8: 'Überschrift des Bilderkarussells' # Überschrift des Bilderkarussells
+    22ccc48f-1eef-408c-b9f1-2d1c4faea85a: Abschlusstext # Abschlusstext
+    067cab94-724b-480d-9877-3b6e6406b664: 'Überschrift der Infokarten' # Überschrift der Infokarten
+    82c5d745-98e8-48e7-a09d-65fbaf924a47: Infokarte # Infokarte
+    96f00162-6604-45e6-81e4-b8c23885b105: 'Einleitung der Startseite' # Einleitung der Startseite
+    17370e81-0b53-4322-93a1-e1814afe2615: Abschlussüberschrift # Abschlussüberschrift
+    8268260f-4b74-401d-9aed-f6d8e9205451: Abschlussbutton # Abschlussbutton
+    76692018-77cc-4814-b389-5606e40f0223: Symbol # Symbol
+    ac41691c-450b-4877-ba19-0f0ba917c795: Folien # Folien
+    b753a678-f4ec-4397-bacd-3b185291479e: Startseite # Startseite
+    b4479038-610d-400f-919f-644ad80cc398: 'Zweiter Button' # Zweiter Button
+    be69b3d3-ef84-46b5-8a40-bfe6bf5b30d6: Hauptüberschrift # Hauptüberschrift
+    cabb6574-7753-4b71-a091-4f80d1a8bad1: Bildfolie # Bildfolie
+    d2beee35-c30b-4de0-9aed-69dcd078da2e: 'Beschreibung der Karte oder Folie' # Beschreibung der Karte oder Folie
+    e57c897c-9908-4f02-9c01-b44585910152: 'Erster Button' # Erster Button
+    f1129cfd-b0bf-499d-979e-14c4d9eff6b9: Infokarten # Infokarten
     4755b4f1-78ec-4db8-a738-4e90d5305e8e: "Breitengrad"
     dcfb22fb-bbca-46ca-8340-2fdf6de15380: "Längengrad"
     035e2148-ae61-4220-854b-41e9632b5b09: "Kartennummer"

@@ -1,0 +1,276 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  dd91444c-0ff0-4c19-9a8d-d155f3a24b00:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: 'Seitentitel im Browser'
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 2145fa36-bf31-4dc9-ae48-97c8fa5f83d9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: be69b3d3-ef84-46b5-8a40-bfe6bf5b30d6 # Hauptüberschrift
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: db1a0fc4-3b01-4383-b730-05bf1b575558
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 96f00162-6604-45e6-81e4-b8c23885b105 # Einleitung der Startseite
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3e5c0458-1d9a-4ff0-82d1-21e0288081f0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3af43ff4-7738-4b30-a392-d5cfd046ad5f # Bild der Startseite
+            handle: null
+            instructions: null
+            label: Hero-Bild
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7759e58d-06e8-4faf-bae4-ab3eaa3f7a2b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e57c897c-9908-4f02-9c01-b44585910152 # Erster Button
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 70823a2e-6e83-4948-9fcc-3083fe3bd0ce
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b4479038-610d-400f-919f-644ad80cc398 # Zweiter Button
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 38f0ae8f-f901-4c5f-8603-0da96addb501
+            userCondition: null
+            warning: null
+            width: 100
+        name: Einstieg
+        uid: 8c9cc868-0d7a-4692-9fad-14246d3e5d0b
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 067cab94-724b-480d-9877-3b6e6406b664 # Überschrift der Infokarten
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9bbf307b-0bb9-459e-ae82-92ce4adbc91d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f1129cfd-b0bf-499d-979e-14c4d9eff6b9 # Infokarten
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0394ed6c-f23a-4031-97dc-0fa7b22a721e
+            userCondition: null
+            warning: null
+            width: 100
+        name: Infokarten
+        uid: 0210aaa6-7c50-462e-9c00-80f8d6bab4ef
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 12eb8c83-86b0-4b0c-af9c-2c2248c9a5b8 # Überschrift des Bilderkarussells
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cf0e342e-fb80-4130-b972-c67f842102ab
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ac41691c-450b-4877-ba19-0f0ba917c795 # Folien
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b60e75d8-ff18-4046-86af-1ce1cd5172c9
+            userCondition: null
+            warning: null
+            width: 100
+        name: Bilderkarussell
+        uid: 812353ff-5244-4f8c-a66e-e08790ba8705
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 17370e81-0b53-4322-93a1-e1814afe2615 # Abschlussüberschrift
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1c1fb930-be38-4124-a82b-0acfeb6f7264
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 22ccc48f-1eef-408c-b9f1-2d1c4faea85a # Abschlusstext
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 576a8d75-30e0-4962-8480-02c38f82813b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8268260f-4b74-401d-9aed-f6d8e9205451 # Abschlussbutton
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8737a21f-193d-428c-8a73-791e1e609683
+            userCondition: null
+            warning: null
+            width: 100
+        name: Abschluss
+        uid: e432021c-5129-48ab-901e-332eae7b589b
+        userCondition: null
+    thumbFieldKey: null
+handle: homePage
+hasTitleField: true
+icon: null
+name: Startseite
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

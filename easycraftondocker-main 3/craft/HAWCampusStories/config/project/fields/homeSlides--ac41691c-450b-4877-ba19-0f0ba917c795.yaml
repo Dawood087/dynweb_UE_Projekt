@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: homeSlides
+instructions: null
+name: Folien
+searchable: false
+settings:
+  createButtonLabel: 'Folie hinzufügen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - cabb6574-7753-4b71-a091-4f80d1a8bad1 # Bildfolie
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

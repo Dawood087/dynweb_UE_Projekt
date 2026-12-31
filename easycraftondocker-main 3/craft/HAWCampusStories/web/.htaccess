@@ -1,6 +1,9 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Alte Startseiten-Links auf den Home-Eintrag in Craft weiterleiten
+    RewriteRule ^(start(?:\.php)?|index(?:\.html)?)/?$ / [R=302,L]
+
     # Route 404s to index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

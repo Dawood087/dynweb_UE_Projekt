@@ -1,0 +1,27 @@
+columnSuffix: null
+handle: homeMoreLink
+instructions: 'Mit #stories springst du zu den Infokarten, mit #campus zum Karussell.'
+name: 'Zweiter Button'
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: true
+  typeSettings:
+    __assoc__:
+      -
+        - url
+        -
+          __assoc__:
+            -
+              - allowRootRelativeUrls
+              - true
+            -
+              - allowAnchors
+              - true
+  types:
+    - entry
+    - url
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link
