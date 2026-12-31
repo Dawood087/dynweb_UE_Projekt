@@ -3,6 +3,7 @@
 {% block events_nav_class %} active{% endblock %}
 {% block content %}
   {% set image = entry.eventImage.one() %}
+  {% set place = entry.eventPlace.one() %}
   <main class="container py-5">
     <a href="/events" class="d-inline-block mb-4 text-primary">← Alle Campus-Events</a>
     <article class="card border-0 shadow-sm overflow-hidden">
@@ -16,7 +17,13 @@
             <dl class="row mb-4">
               <dt class="col-sm-4">Datum</dt><dd class="col-sm-8">{{ entry.eventDate|date('d.m.Y', timezone='Europe/Berlin') }}</dd>
               <dt class="col-sm-4">Uhrzeit</dt><dd class="col-sm-8">{{ entry.eventDate|date('H:i', timezone='Europe/Berlin') }} Uhr</dd>
-              <dt class="col-sm-4">Ort</dt><dd class="col-sm-8">{{ entry.eventLocation }}</dd>
+              <dt class="col-sm-4">Ort</dt>
+              <dd class="col-sm-8">
+                {{ entry.eventLocation }}
+                {% if place %}
+                  <a class="d-block small text-primary" href="/campus-karte#ort-{{ place.slug }}">Auf der Campus-Karte zeigen</a>
+                {% endif %}
+              </dd>
               <dt class="col-sm-4">Kosten</dt><dd class="col-sm-8">{{ entry.eventCost }}</dd>
             </dl>
             <div class="text-secondary">{{ entry.eventDescription|nl2br }}</div>

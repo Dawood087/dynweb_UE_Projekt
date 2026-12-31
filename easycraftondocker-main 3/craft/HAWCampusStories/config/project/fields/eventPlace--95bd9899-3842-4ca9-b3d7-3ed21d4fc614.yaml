@@ -1,0 +1,25 @@
+columnSuffix: null
+handle: eventPlace
+instructions: 'Wähle den Punkt für die Karte. Raum oder Adresse schreibst du oben in „Ort“. Lässt du die Auswahl frei, erscheint der Termin nur in der Liste.'
+name: 'Ort auf der Campus-Karte'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  selectionLabel: 'Campus-Ort auswählen'
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedEntries: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:56ad3715-683a-402e-80fa-54a8e4ac12ce' # Campus-Orte
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Entries

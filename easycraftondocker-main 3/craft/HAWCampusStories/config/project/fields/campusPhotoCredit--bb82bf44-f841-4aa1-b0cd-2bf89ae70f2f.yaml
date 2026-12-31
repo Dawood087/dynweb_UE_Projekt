@@ -1,0 +1,14 @@
+columnSuffix: null
+handle: campusPhotoCredit
+instructions: 'Link zum Foto. Als Linktext den Namen des Fotografen und den Bildtitel eintragen.'
+name: Bildquelle
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: true
+  types:
+    - url
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link

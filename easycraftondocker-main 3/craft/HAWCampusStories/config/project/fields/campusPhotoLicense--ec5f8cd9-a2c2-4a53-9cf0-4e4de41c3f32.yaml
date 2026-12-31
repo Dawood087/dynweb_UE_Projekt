@@ -1,0 +1,14 @@
+columnSuffix: null
+handle: campusPhotoLicense
+instructions: 'Link zur Lizenz und den Lizenznamen als Linktext eintragen.'
+name: Bildlizenz
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: true
+  types:
+    - url
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link

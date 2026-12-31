@@ -1,4 +1,4 @@
-dateModified: 1798716232
+dateModified: 1798718630
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,10 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    bb82bf44-f841-4aa1-b0cd-2bf89ae70f2f: Bildquelle # Bildquelle
+    e56d6c9e-0acd-4869-b3b8-d0cb991b688c: Ortsfoto # Ortsfoto
+    ec5f8cd9-a2c2-4a53-9cf0-4e4de41c3f32: Bildlizenz # Bildlizenz
+    95bd9899-3842-4ca9-b3d7-3ed21d4fc614: 'Ort auf der Campus-Karte' # Ort auf der Campus-Karte
     1d64ae92-eaed-48ac-8796-6344ad68337e: Teamfoto # Teamfoto
     4a8aaf2d-ba39-47a4-8ea2-621d8fec294d: Antwort # Antwort
     4a691c04-e74a-493b-9987-7884a9ed1ffc: Nachricht # Nachricht

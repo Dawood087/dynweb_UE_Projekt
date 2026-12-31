@@ -92,6 +92,23 @@ fieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
+            fieldUid: 95bd9899-3842-4ca9-b3d7-3ed21d4fc614 # Ort auf der Campus-Karte
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8aaea4eb-79f6-4f63-9602-2042652ffa31
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
             fieldUid: 18688636-1c9b-48b4-8ccb-0936e923fd5c # Kategorie
             handle: null
             instructions: null

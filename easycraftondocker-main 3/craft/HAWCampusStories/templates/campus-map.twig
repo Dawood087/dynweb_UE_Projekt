@@ -4,13 +4,13 @@
 {% block map_nav_class %} active{% endblock %}
 {% block extra_styles %}
   <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/assets/css/campus-map.css?v=2">
+  <link rel="stylesheet" href="/assets/css/campus-map.css?v=8">
   <script defer src="/assets/vendor/leaflet/leaflet.js"></script>
-  <script defer src="/assets/js/campus-map.js"></script>
+  <script defer src="/assets/js/campus-map.js?v=8"></script>
 {% endblock %}
 
 {% block content %}
-  {% set places = craft.entries().section('campusPlaces').orderBy('campusPlaceNumber ASC, title ASC').all() %}
+  {% set places = craft.entries().section('campusPlaces').with(['campusPlacePhoto']).orderBy('campusPlaceNumber ASC, title ASC').all() %}
   {% set counts = {} %}
   {% if places %}
     {% set stories = craft.entries().section('campusStories')
@@ -23,9 +23,27 @@
       {% endif %}
     {% endfor %}
   {% endif %}
+  {# Ein Foto pro Ort, auch wenn dort mehrere Veranstaltungen stattfinden. #}
+  {% set today = now|date('Y-m-d', timezone='Europe/Berlin') %}
+  {% set events = craft.entries().section('events').eventDate('>= ' ~ today)
+    .orderBy('eventDate asc').with(['eventPlace']).all() %}
+  {% set eventsByPlace = {} %}
+  {% set eventOrder = {} %}
+  {% for event in events %}
+    {% set place = event.eventPlace.one() %}
+    {% if place %}
+      {% set key = 'place-' ~ place.id %}
+      {% if eventsByPlace[key] is not defined %}
+        {% set eventOrder = eventOrder|merge({(key): loop.index}) %}
+      {% endif %}
+      {% set eventsByPlace = eventsByPlace|merge({(key): (eventsByPlace[key] ?? [])|merge([event])}) %}
+    {% endif %}
+  {% endfor %}
   {% set customPlan = entry.campusMapGraphic.url ?? '' %}
 
-  <main class="container py-5">
+  {% set eventView = craft.app.request.getQueryParam('ansicht') == 'events' %}
+
+  <main class="container py-4 py-lg-5 campus-page" data-view="{{ eventView ? 'events' : 'campus' }}">
     <header class="mb-4">
       <h1 class="fw-bold text-primary">{{ entry.title }}</h1>
       {% if entry.campusMapIntro %}
@@ -33,71 +51,117 @@
       {% endif %}
     </header>
 
-    <figure class="campus-map-figure mb-5">
-      <div id="campus-map" class="campus-map" role="region" aria-label="Karte des Campus Dietrichsdorf" hidden></div>
-      <div id="campus-map-fallback" class="campus-map-fallback border">
-        {% if customPlan %}
-          <div class="campus-plan">
-            <img class="d-block w-100" src="{{ customPlan }}" alt="Campusplan. Die Standorte sind auch in der Ortsliste aufgeführt.">
-            {% for place in places %}
-              {% if place.campusPlaceX is not null and place.campusPlaceY is not null %}
-                <a class="campus-plan-point" href="#ort-{{ place.slug }}"
-                   style="--pin-x: {{ place.campusPlaceX|number_format(2, '.', '') }}%; --pin-y: {{ place.campusPlaceY|number_format(2, '.', '') }}%;"
-                   aria-label="{{ place.title }}">{{ place.campusPlaceNumber }}</a>
-              {% endif %}
-            {% endfor %}
-          </div>
-        {% else %}
-          <p class="mb-0 p-4 text-secondary">Die interaktive Karte konnte noch nicht geladen werden. Die Orte und Beiträge findest du unten.</p>
-        {% endif %}
-      </div>
-      <figcaption class="d-flex flex-wrap gap-2 justify-content-between align-items-baseline small pt-2">
-        <span class="text-secondary">Campus Dietrichsdorf</span>
-        <span class="d-flex flex-wrap gap-3">
-          <a class="link-primary" href="https://www.haw-kiel.de/fileadmin/data/campus/images/lageplaene_haw_campus_campusalphabetisch.pdf">HAW-Lageplan (PDF)</a>
-          <a class="link-primary" href="https://www.google.com/maps/search/?api=1&amp;query=HAW%20Kiel%20Sokratesplatz%201">Campus in Google Maps</a>
-        </span>
-      </figcaption>
-    </figure>
-
-    <section aria-labelledby="campus-orte-heading">
-      <h2 class="h4 text-primary fw-bold mb-3" id="campus-orte-heading">Orte auf dem Campus</h2>
-      {% if places %}
-        <ol class="list-unstyled campus-places mb-0" id="campus-places">
+    <div id="campus-map" role="region" aria-label="Karte des Campus Dietrichsdorf" hidden></div>
+    <div id="campus-map-fallback">
+      {% if customPlan %}
+        <div class="campus-plan">
+          <img class="d-block w-100" src="{{ customPlan }}" alt="Campusplan der HAW Kiel">
           {% for place in places %}
-            {% set count = counts['place-' ~ place.id] ?? 0 %}
-            {% set lat = place.campusPlaceLatitude %}
-            {% set lon = place.campusPlaceLongitude %}
-            <li class="campus-place" id="ort-{{ place.slug }}"
-                {% if lat is not null and lon is not null %}
-                  data-lat="{{ lat|number_format(6, '.', '') }}" data-lon="{{ lon|number_format(6, '.', '') }}"
-                {% endif %}>
-              <span class="campus-place-number" data-place-number aria-hidden="true">{{ '%02d'|format(place.campusPlaceNumber) }}</span>
-              <div class="campus-place-content">
-                <h3 class="h6 fw-bold mb-1" data-place-title>{{ place.title }}</h3>
-                {% if place.campusPlaceDescription %}
-                  <p class="small text-secondary mb-2">{{ place.campusPlaceDescription }}</p>
-                {% endif %}
-                <div class="small d-flex flex-wrap gap-3">
-                  {% if count %}
-                    <a class="link-primary" href="/feed?ort={{ place.slug|url_encode }}" data-place-feed>{{ count }} {{ count == 1 ? 'Beitrag' : 'Beiträge' }}</a>
-                  {% else %}
-                    <span class="text-secondary">Noch keine Beiträge</span>
-                  {% endif %}
-                  {% set mapsQuery = lat is not null and lon is not null
-                    ? (lat|number_format(6, '.', '') ~ ',' ~ lon|number_format(6, '.', ''))
-                    : (place.title ~ ' HAW Kiel') %}
-                  <a class="link-secondary" href="https://www.google.com/maps/search/?api=1&amp;query={{ mapsQuery|url_encode }}" data-place-google>Google Maps<span class="visually-hidden">: {{ place.title }}</span></a>
-                </div>
-              </div>
-              <button type="button" class="btn btn-link btn-sm p-0 campus-place-show"
-                      data-show-place hidden aria-label="{{ place.title }} auf der Karte zeigen">Auf der Karte</button>
-            </li>
+            {% if place.campusPlaceX is not null and place.campusPlaceY is not null %}
+              <a class="campus-label{{ eventsByPlace['place-' ~ place.id] is defined ? '' : ' only-campus' }}"
+                 href="#ort-{{ place.slug }}"
+                 style="left: {{ place.campusPlaceX|number_format(2, '.', '') }}%; top: {{ place.campusPlaceY|number_format(2, '.', '') }}%">{{ place.title }}</a>
+            {% endif %}
           {% endfor %}
-        </ol>
+        </div>
       {% else %}
-        <p class="text-secondary">Aktuell sind keine Campus-Orte veröffentlicht.</p>
+        <p class="p-3 mb-0 border text-secondary">Die Karte ist gerade nicht verfügbar. Über die Ortsnamen kommst du direkt zu Google Maps.</p>
+      {% endif %}
+    </div>
+
+    <div class="campus-tools">
+      <form class="campus-switch" method="get" aria-label="Orte anzeigen">
+        <button type="submit" name="ansicht" value="campus" aria-pressed="{{ eventView ? 'false' : 'true' }}" aria-controls="campus-map campus-places">Campus-Orte</button>
+        <button type="submit" name="ansicht" value="events" aria-pressed="{{ eventView ? 'true' : 'false' }}" aria-controls="campus-map campus-places">Eventorte</button>
+      </form>
+      <div class="d-flex flex-wrap gap-3 small">
+        <a class="only-events" href="/events">Alle Events <span aria-hidden="true">→</span></a>
+        <a href="https://www.haw-kiel.de/fileadmin/data/campus/images/lageplaene_haw_campus_campusalphabetisch.pdf">Lageplan (PDF)</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=HAW%20Kiel%20Sokratesplatz%201">Google Maps <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 gy-4 gy-lg-5" id="campus-places" aria-label="Orte auf dem Campus">
+      {% for place in places %}
+        {% set key = 'place-' ~ place.id %}
+        {% set placeEvents = eventsByPlace[key] ?? [] %}
+        {% set count = counts[key] ?? 0 %}
+        {% set photo = place.campusPlacePhoto.one() %}
+        {% set lat = place.campusPlaceLatitude %}
+        {% set lon = place.campusPlaceLongitude %}
+        {% set coordinates = lat is not null and lon is not null %}
+        {% set mapsQuery = coordinates
+          ? (lat|number_format(6, '.', '') ~ ',' ~ lon|number_format(6, '.', ''))
+          : (place.title ~ ' HAW Kiel') %}
+        {% set directions = 'https://www.google.com/maps/search/?api=1&query=' ~ mapsQuery|url_encode %}
+
+        {% set dates %}
+          {% for event in placeEvents %}
+            <a href="{{ event.url }}" class="campus-date">
+              <time datetime="{{ event.eventDate|date('c') }}">{{ event.eventDate|date('d.m.Y · H:i', timezone='Europe/Berlin') }} Uhr</time>
+              <span>{{ event.title }}</span>
+            </a>
+          {% endfor %}
+        {% endset %}
+        {% set feedLink %}
+          {% if count %}
+            <a href="/feed?ort={{ place.slug|url_encode }}">{{ count }} {{ count == 1 ? 'Beitrag' : 'Beiträge' }} <span aria-hidden="true">→</span></a>
+          {% endif %}
+        {% endset %}
+
+        <article class="col campus-place{{ placeEvents ? '' : ' only-campus' }}" id="ort-{{ place.slug }}"
+          {% if placeEvents %}style="--next-event: {{ eventOrder[key] }}"{% endif %}
+          {% if coordinates %}
+            data-lat="{{ lat|number_format(6, '.', '') }}" data-lon="{{ lon|number_format(6, '.', '') }}"
+          {% endif %}>
+          <a class="campus-photo" href="{{ directions }}">
+            {% if photo %}
+              <img src="{{ photo.url }}" alt="{{ photo.alt ?? '' }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
+            {% endif %}
+            <h2 class="h5 fw-bold mb-0">{{ place.title }}</h2>
+          </a>
+          <div class="only-campus small">
+            {% if place.campusPlaceDescription %}
+              <p class="text-secondary mt-2 mb-1">{{ place.campusPlaceDescription }}</p>
+            {% endif %}
+            {{ feedLink }}
+          </div>
+          <div class="only-events small">{{ dates }}</div>
+
+          <template>
+            <div class="campus-map-popup">
+              <strong class="d-block">{{ place.title }}</strong>
+              {{ dates }}
+              <div class="d-flex flex-wrap gap-3 mt-2">
+                {{ feedLink }}
+                <a href="{{ directions }}">Google Maps <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </template>
+        </article>
+      {% else %}
+        <p class="w-100 text-secondary only-campus">Zurzeit sind keine Campus-Orte veröffentlicht.</p>
+      {% endfor %}
+      {% if not eventsByPlace %}
+        <p class="w-100 text-secondary only-events">Zurzeit gibt es keine kommenden Events mit einem Ort auf der Karte.</p>
       {% endif %}
     </section>
+
+    {% set credits = places|filter(place => place.campusPlacePhoto|length and place.campusPhotoCredit.url) %}
+    {% if credits %}
+      <details class="small text-secondary mt-5">
+        <summary>Bildnachweise</summary>
+        <ul class="mt-2">
+          {% for place in credits %}
+            <li>
+              {{ place.title }} – <a href="{{ place.campusPhotoCredit.url }}">{{ place.campusPhotoCredit.label }}</a>
+              {% if place.campusPhotoLicense.url %}
+                (<a href="{{ place.campusPhotoLicense.url }}">{{ place.campusPhotoLicense.label }}</a>)
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
   </main>
 {% endblock %}

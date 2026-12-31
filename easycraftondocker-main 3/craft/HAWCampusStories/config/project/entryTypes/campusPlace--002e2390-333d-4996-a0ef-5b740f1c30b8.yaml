@@ -1,77 +1,213 @@
-{
-  "name": "Campus-Ort",
-  "handle": "campusPlace",
-  "hasTitleField": true,
-  "titleFormat": null,
-  "showSlugField": true,
-  "showStatusField": true,
-  "titleTranslationMethod": "site",
-  "slugTranslationMethod": "site",
-  "uiLabelFormat": "{title}",
-  "fieldLayouts": {
-    "d146ce71-1a3f-4349-a3e3-58cd423f05c1": {
-      "tabs": [
-        {
-          "name": "Inhalt",
-          "uid": "29ec02ba-9fd3-4411-9d43-daab307572f6",
-          "elements": [
-            {
-              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
-              "uid": "bea7d3ae-2211-45ad-bdaf-221adf639ae5",
-              "required": true,
-              "width": 100
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "f9d5a6a5-2b87-4f54-ac11-5e844346bbe5",
-              "fieldUid": "035e2148-ae61-4220-854b-41e9632b5b09",
-              "required": true,
-              "width": 100
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "b5f71c54-7635-4e06-890d-778da8e439ba",
-              "fieldUid": "b41473ff-f5b8-486e-b2c3-fa5bd247f2fb",
-              "required": false,
-              "width": 100
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "8cbf9c66-8f21-444d-aa2b-c2d703ff090b",
-              "fieldUid": "4755b4f1-78ec-4db8-a738-4e90d5305e8e",
-              "required": false,
-              "width": 50
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "e58906e5-be86-4209-ba51-a77d4492dd24",
-              "fieldUid": "dcfb22fb-bbca-46ca-8340-2fdf6de15380",
-              "required": false,
-              "width": 50
-            }
-          ]
-        },
-        {
-          "name": "Optionaler Bildplan",
-          "uid": "e017e0a8-67ad-4833-a568-7c9576c1fa2a",
-          "elements": [
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "c4fa7059-9171-42af-abe7-bcf8b9619afe",
-              "fieldUid": "0966984c-d902-4a3d-abef-06a8115db3b7",
-              "required": false,
-              "width": 50
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "35feaf1f-c8e8-4058-8177-bc073ab4a1ce",
-              "fieldUid": "63292113-dcb2-46fc-b424-f0cbf172a30e",
-              "required": false,
-              "width": 50
-            }
-          ]
-        }
-      ]
-    }
-  }
-}
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  d146ce71-1a3f-4349-a3e3-58cd423f05c1:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: bea7d3ae-2211-45ad-bdaf-221adf639ae5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 035e2148-ae61-4220-854b-41e9632b5b09 # Kartennummer
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f9d5a6a5-2b87-4f54-ac11-5e844346bbe5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b41473ff-f5b8-486e-b2c3-fa5bd247f2fb # Kurzbeschreibung
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b5f71c54-7635-4e06-890d-778da8e439ba
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4755b4f1-78ec-4db8-a738-4e90d5305e8e # Breitengrad
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8cbf9c66-8f21-444d-aa2b-c2d703ff090b
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: dcfb22fb-bbca-46ca-8340-2fdf6de15380 # Längengrad
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e58906e5-be86-4209-ba51-a77d4492dd24
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e56d6c9e-0acd-4869-b3b8-d0cb991b688c # Ortsfoto
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: be0beff2-77b4-48fd-b2af-c3ee67eca28e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bb82bf44-f841-4aa1-b0cd-2bf89ae70f2f # Bildquelle
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 33aa5c53-664f-43b4-be63-b877ed2fd253
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ec5f8cd9-a2c2-4a53-9cf0-4e4de41c3f32 # Bildlizenz
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d2421b2f-1d95-420b-9e6a-2d74b877c712
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 29ec02ba-9fd3-4411-9d43-daab307572f6
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0966984c-d902-4a3d-abef-06a8115db3b7 # Position von links (%)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c4fa7059-9171-42af-abe7-bcf8b9619afe
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 63292113-dcb2-46fc-b424-f0cbf172a30e # Position von oben (%)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 35feaf1f-c8e8-4058-8177-bc073ab4a1ce
+            userCondition: null
+            warning: null
+            width: 50
+        name: 'Optionaler Bildplan'
+        uid: e017e0a8-67ad-4833-a568-7c9576c1fa2a
+        userCondition: null
+    thumbFieldKey: null
+handle: campusPlace
+hasTitleField: true
+icon: null
+name: Campus-Ort
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'
