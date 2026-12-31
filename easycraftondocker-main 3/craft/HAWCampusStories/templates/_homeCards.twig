@@ -1,0 +1,24 @@
+{% set cards = entry.homeCards.all() %}
+
+{% if cards %}
+  <section id="stories" class="container py-5">
+    {% if entry.homeCardsHeading %}
+      <h2 class="text-center mb-5 fw-bold text-primary">{{ entry.homeCardsHeading }}</h2>
+    {% endif %}
+    <div class="row g-4 justify-content-center">
+      {% for card in cards %}
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              {% if card.homeIcon %}
+                <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex align-items-center justify-content-center mb-3 custom_feature_icon" aria-hidden="true">{{ card.homeIcon }}</div>
+              {% endif %}
+              <h3 class="h5 fw-bold text-primary">{{ card.title }}</h3>
+              {% if card.homeText %}<p class="text-muted mb-0">{{ card.homeText|nl2br }}</p>{% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

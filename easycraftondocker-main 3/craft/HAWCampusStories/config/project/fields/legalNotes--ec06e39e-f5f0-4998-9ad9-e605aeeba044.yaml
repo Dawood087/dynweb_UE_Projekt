@@ -1,0 +1,44 @@
+columnSuffix: null
+handle: legalNotes
+instructions: null
+name: Hinweiskarten
+searchable: false
+settings:
+  addRowLabel: 'Hinweis hinzufügen'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Überschrift
+            -
+              - handle
+              - heading
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 30%
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Text
+            -
+              - handle
+              - body
+            -
+              - type
+              - multiline
+  maxRows: null
+  minRows: null
+  staticRows: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table

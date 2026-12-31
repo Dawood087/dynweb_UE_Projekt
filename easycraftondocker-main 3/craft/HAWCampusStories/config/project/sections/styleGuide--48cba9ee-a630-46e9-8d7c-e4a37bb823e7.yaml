@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: d55889ce-dd38-4bde-939b-6242b01c57fb # Style Guide
+handle: styleGuide
+maxAuthors: 1
+minAuthors: 1
+name: 'Style Guide'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  817f2344-05ff-438d-ab29-1b68445a422b: # HAWCampusStories
+    enabledByDefault: true
+    hasUrls: true
+    template: style-guide
+    uriFormat: style-guide
+type: single

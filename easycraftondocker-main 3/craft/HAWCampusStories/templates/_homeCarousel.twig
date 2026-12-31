@@ -1,0 +1,44 @@
+{% set slides = entry.homeSlides.with(['homeImage']).all()|filter(slide => slide.homeImage.one()) %}
+
+{% if slides %}
+  <section id="campus" class="bg-white py-5">
+    <div class="container">
+      {% if entry.homeSlidesHeading %}
+        <h2 class="text-center mb-4 fw-bold text-primary">{{ entry.homeSlidesHeading }}</h2>
+      {% endif %}
+      <div id="campusCarousel" class="carousel slide shadow rounded overflow-hidden" data-bs-ride="carousel">
+        {% if slides|length > 1 %}
+          <div class="carousel-indicators">
+            {% for slide in slides %}
+              <button type="button" data-bs-target="#campusCarousel" data-bs-slide-to="{{ loop.index0 }}"
+                      {% if loop.first %}class="active" aria-current="true"{% endif %}
+                      aria-label="{{ slide.title }}"></button>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="carousel-inner">
+          {% for slide in slides %}
+            {% set image = slide.homeImage.one() %}
+            <div class="carousel-item{% if loop.first %} active{% endif %}">
+              <img src="{{ image.url }}" class="d-block w-100 custom_carousel_image" alt="{{ image.alt ?: slide.title }}">
+              <div class="carousel-caption d-none d-md-block">
+                <h3 class="h5">{{ slide.title }}</h3>
+                {% if slide.homeText %}<p>{{ slide.homeText|nl2br }}</p>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        {% if slides|length > 1 %}
+          <button class="carousel-control-prev" type="button" data-bs-target="#campusCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Vorheriges Bild</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#campusCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Nächstes Bild</span>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}

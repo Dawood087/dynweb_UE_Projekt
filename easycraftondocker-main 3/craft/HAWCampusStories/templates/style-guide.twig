@@ -1,0 +1,126 @@
+{% extends "base.twig" %}
+
+{% if entry is not defined %}{% exit 404 %}{% endif %}
+
+{% block title %}{{ entry.title }} – HAW Campus Stories{% endblock %}
+{% block style_guide_nav_class %} active{% endblock %}
+
+{% block content %}
+  {% set startPage = craft.entries().section('home').one() %}
+  {% set story = entry.guideStory.one() %}
+  {% set person = story ? story.storyAuthor.one() : null %}
+
+  <main class="container py-5">
+    <h1 class="display-5 fw-bold text-primary mb-4">{{ entry.title }}</h1>
+
+    <section class="card border-0 shadow-sm mb-4" aria-labelledby="basics-heading">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary mb-3" id="basics-heading">{{ entry.guideBasicsHeading }}</h2>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+          {% for swatch in entry.guideColors %}
+            <div class="col text-break">
+              {% if swatch.color %}
+                <div class="rounded border py-3 mb-2" style="background-color: {{ swatch.color }}" aria-hidden="true"></div>
+              {% endif %}
+              <strong>{{ swatch.name }}</strong>
+              <span class="d-block font-monospace small">{{ swatch.color }}</span>
+              <div class="small text-muted mt-1">{{ swatch.usage }}</div>
+            </div>
+          {% endfor %}
+        </div>
+        {% if entry.guideTypography %}
+          <p class="mt-4 mb-0">{{ entry.guideTypography|nl2br }}</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-4" aria-labelledby="navigation-heading">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary mb-3" id="navigation-heading">{{ entry.guideNavHeading }}</h2>
+        <p>{{ entry.guideNavText|nl2br }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if entry.guidePrimaryLink %}
+            <a href="{{ entry.guidePrimaryLink.url }}" class="btn btn-primary">{{ entry.guidePrimaryLink.label }}</a>
+          {% endif %}
+          {% if entry.guideSecondaryLink %}
+            <a href="{{ entry.guideSecondaryLink.url }}" class="btn btn-outline-primary">{{ entry.guideSecondaryLink.label }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {# Diese Beispiele verwenden dieselben Vorlagen und Inhalte wie Home. #}
+    {% if startPage %}
+      <section class="card border-0 shadow-sm mb-4" aria-labelledby="hero-heading">
+        <div class="card-body p-4">
+          <h2 class="h4 fw-bold text-primary mb-3" id="hero-heading">{{ entry.guideHeroHeading }}</h2>
+          <div class="rounded overflow-hidden">
+            {% include "_homeHero.twig" with {entry: startPage, example: true} only %}
+          </div>
+        </div>
+      </section>
+
+      {% if startPage.homeCards.exists() %}
+        <section class="card border-0 shadow-sm mb-4" aria-labelledby="features-heading">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold text-primary mb-3" id="features-heading">{{ entry.guideCardsHeading }}</h2>
+            <div class="bg-light rounded">
+              {% include "_homeCards.twig" with {entry: startPage} only %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if startPage.homeSlides.exists() %}
+        <section class="card border-0 shadow-sm mb-4" aria-labelledby="carousel-heading">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold text-primary mb-3" id="carousel-heading">{{ entry.guideSlidesHeading }}</h2>
+            {% include "_homeCarousel.twig" with {entry: startPage} only %}
+          </div>
+        </section>
+      {% endif %}
+    {% endif %}
+
+    <section class="card border-0 shadow-sm mb-4" aria-labelledby="feed-heading">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary mb-3" id="feed-heading">{{ entry.guideFeedHeading }}</h2>
+        {% if story %}
+          <article class="card rounded-4 p-3 mb-3">
+            {% if person %}
+              <header class="d-flex align-items-center gap-2 mb-3">
+                {% include "_profileAvatar.twig" with {person: person, avatarClass: 'custom_feed_avatar', lazy: true} only %}
+                <div class="text-break">
+                  <h3 class="h6 fw-bold mb-0">{{ person.title }}</h3>
+                  <a class="small text-primary text-decoration-none" href="/feed?user={{ person.profileUsername|url_encode }}#post-{{ story.id }}">@{{ person.profileUsername }}</a>
+                </div>
+              </header>
+            {% endif %}
+            <p class="text-break mb-0">{{ story.storyBody|nl2br }}</p>
+            <div class="d-flex flex-wrap gap-1 mt-3">
+              {% for tag in story.storyTags.all() %}
+                <a class="badge text-bg-light text-decoration-none text-wrap text-break" href="/feed?tag={{ tag.title|url_encode }}">#{{ tag.title }}</a>
+              {% endfor %}
+            </div>
+          </article>
+        {% endif %}
+        <p class="mb-0 text-muted">{{ entry.guideFeedText|nl2br }}</p>
+      </div>
+    </section>
+
+    {% if person %}
+      <section class="card border-0 shadow-sm" aria-labelledby="profile-heading">
+        <div class="card-body p-4">
+          <h2 class="h4 fw-bold text-primary mb-3" id="profile-heading">{{ entry.guideProfileHeading }}</h2>
+          <a class="d-flex flex-wrap align-items-center gap-4 text-decoration-none" href="{{ person.url }}">
+            {% include "_profileAvatar.twig" with {person: person, avatarClass: 'border border-4 border-white shadow', lazy: true} only %}
+            <div class="text-break">
+              <h3 class="h5 fw-bold text-primary mb-1">{{ person.title }}</h3>
+              <div class="text-muted mb-2">@{{ person.profileUsername }}</div>
+              <div class="text-muted">{{ person.profileRole.label }}</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    {% endif %}
+  </main>
+{% endblock %}

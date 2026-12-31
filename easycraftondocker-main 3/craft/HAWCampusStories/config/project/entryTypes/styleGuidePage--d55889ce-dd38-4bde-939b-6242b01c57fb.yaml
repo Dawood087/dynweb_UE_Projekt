@@ -1,0 +1,310 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  219eacbd-e135-48e5-a7bd-b6ad895a3389:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 13df5a3a-c79f-4ee8-ad84-0beb5d1fb157
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7de8f042-a202-47dc-a665-586b28e2a8d0 # Überschrift für Farben und Schrift
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 31e46a73-7cf3-4935-99dd-4bf45d4bed4e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a31977fd-92c2-47ef-a99b-5f9780dac6ff # Farbpalette
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a57561f6-e13c-4afc-89dd-5b39b7de73a6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 50b991e0-cd47-4fa7-9ea9-bed19762024e # Schrift und Typografie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: deabaf72-ddd8-4540-a833-1aeb80c9d5a1
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Farben und Schrift'
+        uid: e6965cf6-5009-4ebf-8906-e9d415d78524
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 79695b6f-33a2-4db7-bd42-1a77a404bbec # Überschrift für die Navigation
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ba7cf01e-f3a5-4854-8ec2-38631a6db30b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: efde19e2-d713-44b5-bd01-9d7313f67b2e # Erklärung der Menüleiste
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bbcb5b51-f8bc-4a18-aa0d-c4a1a06b03b4
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bc4c6cc4-0f9a-4476-8b7f-65cea90bb7d8 # Primärer Beispielbutton
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9c5df7ad-bfca-40f8-a3d7-f9e5a721c597
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 85602bf7-4926-4108-839b-3d6a84449297 # Zweiter Beispielbutton
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3dd4aede-2860-41e4-8c2b-7f854c2edb40
+            userCondition: null
+            warning: null
+            width: 100
+        name: Navigation
+        uid: f26f9b12-f1f9-4f3c-8b8f-1d18f312398c
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 05a59ef2-86e5-41cb-abaf-4e02a47e8e11 # Überschrift für das Hero-Beispiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 419364d7-9288-4c34-a098-a7d7bc3b1c25
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: cbff45be-6054-4450-a1ef-0b84587c069a # Überschrift für das Kartenbeispiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 180874c3-1203-46cb-b595-9278d69a78dc
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a0edb62a-b9e9-447d-9525-c5ed07c0ad7a # Überschrift für das Karussellbeispiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d2be3edc-89fb-44bc-8b8c-b20cc537ba1a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Startseite
+        uid: ae049ad9-73a5-4787-9e62-33c85e0119c6
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ecba79b5-582a-4d54-aaaf-b6a559a1e34a # Überschrift für das Feed-Beispiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d4f69c58-17bc-4b9d-b58f-fbf0a47b6814
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4e49ab70-433a-484b-aedb-a0de70717bcf # Beispielbeitrag
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9c39030d-1f89-4a47-9e86-a6317b1f939b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f47f69e9-88a6-4811-8386-97cfc48583f4 # Erklärung des Feeds
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3606f189-0bdc-4212-aa3f-067a8789fa71
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: fc7df4cb-8540-4090-ad91-3f2e5ca208d3 # Überschrift für das Profilbeispiel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cc34fbc1-06bf-4f21-becd-2b4b3bb3fade
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Feed und Profil'
+        uid: 44a8a4a4-c9ec-4f18-a758-9cfc3e535966
+        userCondition: null
+    thumbFieldKey: null
+handle: styleGuidePage
+hasTitleField: true
+icon: null
+name: 'Style Guide'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

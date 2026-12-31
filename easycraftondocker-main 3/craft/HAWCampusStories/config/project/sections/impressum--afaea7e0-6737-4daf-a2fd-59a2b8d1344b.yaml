@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: bffc2c8f-df9b-4c6c-9c52-0132dd5af180 # Impressum
+handle: impressum
+maxAuthors: 1
+minAuthors: 1
+name: Impressum
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  817f2344-05ff-438d-ab29-1b68445a422b: # HAWCampusStories
+    enabledByDefault: true
+    hasUrls: true
+    template: impressum
+    uriFormat: impressum
+type: single

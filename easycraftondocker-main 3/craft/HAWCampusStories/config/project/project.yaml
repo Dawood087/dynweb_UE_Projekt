@@ -1,4 +1,4 @@
-dateModified: 1798713473
+dateModified: 1798714960
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,32 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    1f97f00d-6bdf-4a0a-8008-75db0e714eff: 'Überschrift der Kontaktkarte' # Überschrift der Kontaktkarte
+    4b4adb73-29fb-4b87-afe4-9501806daca0: 'Verantwortliche Personen' # Verantwortliche Personen
+    4e49ab70-433a-484b-aedb-a0de70717bcf: Beispielbeitrag # Beispielbeitrag
+    05a59ef2-86e5-41cb-abaf-4e02a47e8e11: 'Überschrift für das Hero-Beispiel' # Überschrift für das Hero-Beispiel
+    7de8f042-a202-47dc-a665-586b28e2a8d0: 'Überschrift für Farben und Schrift' # Überschrift für Farben und Schrift
+    48cba9ee-a630-46e9-8d7c-e4a37bb823e7: 'Style Guide' # Style Guide
+    50b991e0-cd47-4fa7-9ea9-bed19762024e: 'Schrift und Typografie' # Schrift und Typografie
+    384e7543-6f70-439a-97ac-9203b56592d0: Kontaktlink # Kontaktlink
+    688ee4b4-aa39-4e64-a3f0-8b6174061d4a: Anbieterangaben # Anbieterangaben
+    05469e9a-8a81-465a-bdbd-d92163f21812: 'Überschrift der Anbieterangaben' # Überschrift der Anbieterangaben
+    79695b6f-33a2-4db7-bd42-1a77a404bbec: 'Überschrift für die Navigation' # Überschrift für die Navigation
+    85602bf7-4926-4108-839b-3d6a84449297: 'Zweiter Beispielbutton' # Zweiter Beispielbutton
+    a0edb62a-b9e9-447d-9525-c5ed07c0ad7a: 'Überschrift für das Karussellbeispiel' # Überschrift für das Karussellbeispiel
+    a16103fa-07aa-416d-9c8e-e589d4b15734: 'Einleitung im Impressum' # Einleitung im Impressum
+    a31977fd-92c2-47ef-a99b-5f9780dac6ff: Farbpalette # Farbpalette
+    afaea7e0-6737-4daf-a2fd-59a2b8d1344b: Impressum # Impressum
+    baeac424-62fd-4188-9c8b-9ad36930523f: Zurück-Link # Zurück-Link
+    bc4c6cc4-0f9a-4476-8b7f-65cea90bb7d8: 'Primärer Beispielbutton' # Primärer Beispielbutton
+    bffc2c8f-df9b-4c6c-9c52-0132dd5af180: Impressum # Impressum
+    cbff45be-6054-4450-a1ef-0b84587c069a: 'Überschrift für das Kartenbeispiel' # Überschrift für das Kartenbeispiel
+    d55889ce-dd38-4bde-939b-6242b01c57fb: 'Style Guide' # Style Guide
+    ec06e39e-f5f0-4998-9ad9-e605aeeba044: Hinweiskarten # Hinweiskarten
+    ecba79b5-582a-4d54-aaaf-b6a559a1e34a: 'Überschrift für das Feed-Beispiel' # Überschrift für das Feed-Beispiel
+    efde19e2-d713-44b5-bd01-9d7313f67b2e: 'Erklärung der Menüleiste' # Erklärung der Menüleiste
+    f47f69e9-88a6-4811-8386-97cfc48583f4: 'Erklärung des Feeds' # Erklärung des Feeds
+    fc7df4cb-8540-4090-ad91-3f2e5ca208d3: 'Überschrift für das Profilbeispiel' # Überschrift für das Profilbeispiel
     3af43ff4-7738-4b30-a392-d5cfd046ad5f: 'Bild der Startseite' # Bild der Startseite
     5a9c4c65-9040-4c77-94ae-b294e2b2eb02: Home # Home
     12eb8c83-86b0-4b0c-af9c-2c2248c9a5b8: 'Überschrift des Bilderkarussells' # Überschrift des Bilderkarussells

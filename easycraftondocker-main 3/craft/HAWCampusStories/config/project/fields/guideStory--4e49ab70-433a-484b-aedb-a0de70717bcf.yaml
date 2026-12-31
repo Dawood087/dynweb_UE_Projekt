@@ -1,0 +1,25 @@
+columnSuffix: null
+handle: guideStory
+instructions: 'Das Profil und die Hashtags werden aus dem gewählten Beitrag übernommen.'
+name: Beispielbeitrag
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  selectionLabel: 'Beitrag auswählen'
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedEntries: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:7c2da6d0-9b1f-4e36-bfb4-bf741c7a9501' # Campus Stories
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Entries

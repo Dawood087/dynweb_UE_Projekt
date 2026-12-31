@@ -1,0 +1,16 @@
+columnSuffix: null
+handle: guideHeroHeading
+instructions: 'Beispieltexte, Bilder, Infokarten und Folien bearbeitet ihr im Einzeleintrag der Startseite.'
+name: 'Überschrift für das Hero-Beispiel'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

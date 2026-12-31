@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: guidePrimaryLink
+instructions: null
+name: 'Primärer Beispielbutton'
+searchable: false
+settings:
+  fullGraphqlData: true
+  maxLength: 255
+  showLabelField: true
+  typeSettings:
+    __assoc__:
+      -
+        - url
+        -
+          __assoc__:
+            -
+              - allowRootRelativeUrls
+              - true
+            -
+              - allowAnchors
+              - true
+  types:
+    - entry
+    - url
+    - email
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link

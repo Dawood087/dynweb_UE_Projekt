@@ -1,0 +1,202 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  1eabbec0-bcfd-4a43-8711-6908d04bb6cc:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 7c7caaae-fabe-4ae7-9267-37106fd40c12
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a16103fa-07aa-416d-9c8e-e589d4b15734 # Einleitung im Impressum
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2fb8126a-a84e-4032-b864-849fec247a82
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 05469e9a-8a81-465a-bdbd-d92163f21812 # Überschrift der Anbieterangaben
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ab003c75-1641-415d-8a9f-9d6ff7d0bbb6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 688ee4b4-aa39-4e64-a3f0-8b6174061d4a # Anbieterangaben
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 90f561cf-184c-45f8-b42d-faf8b042f349
+            userCondition: null
+            warning: null
+            width: 100
+        name: Anbieter
+        uid: 8bf348e5-7527-43ea-a668-d3a345108957
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1f97f00d-6bdf-4a0a-8008-75db0e714eff # Überschrift der Kontaktkarte
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7e55a2dc-82c9-4bea-95e8-eefaa71f391f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4b4adb73-29fb-4b87-afe4-9501806daca0 # Verantwortliche Personen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3d55472c-504a-4cf8-9b24-d447627eb449
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 384e7543-6f70-439a-97ac-9203b56592d0 # Kontaktlink
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 24b80693-a6d3-43d8-a625-c045702b5455
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: baeac424-62fd-4188-9c8b-9ad36930523f # Zurück-Link
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a33a2e09-e1a8-4989-93d9-bf2052b0db55
+            userCondition: null
+            warning: null
+            width: 100
+        name: Verantwortlich
+        uid: 5d553baa-2c27-4e97-9fe0-ac1b64831dc5
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ec06e39e-f5f0-4998-9ad9-e605aeeba044 # Hinweiskarten
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3bd3a710-5f26-49ee-9a3b-d2e35e972b24
+            userCondition: null
+            warning: null
+            width: 100
+        name: Hinweise
+        uid: 3581713b-b1f4-4a24-aa28-95bc9f152ee0
+        userCondition: null
+    thumbFieldKey: null
+handle: impressumPage
+hasTitleField: true
+icon: null
+name: Impressum
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

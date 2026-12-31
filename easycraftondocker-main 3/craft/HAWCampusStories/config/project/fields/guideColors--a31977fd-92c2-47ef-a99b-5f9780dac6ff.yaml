@@ -1,0 +1,60 @@
+columnSuffix: null
+handle: guideColors
+instructions: 'Hier pflegt ihr die Farbproben im Style Guide. Die Website verwendet die Farben aus dem Stylesheet.'
+name: Farbpalette
+searchable: false
+settings:
+  addRowLabel: 'Farbe hinzufügen'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Name
+            -
+              - handle
+              - name
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 25%
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Farbe
+            -
+              - handle
+              - color
+            -
+              - type
+              - color
+            -
+              - width
+              - 20%
+      -
+        - col3
+        -
+          __assoc__:
+            -
+              - heading
+              - Verwendung
+            -
+              - handle
+              - usage
+            -
+              - type
+              - singleline
+  maxRows: null
+  minRows: null
+  staticRows: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table

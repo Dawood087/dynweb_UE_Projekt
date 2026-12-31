@@ -1,0 +1,44 @@
+columnSuffix: null
+handle: legalProviderRows
+instructions: null
+name: Anbieterangaben
+searchable: false
+settings:
+  addRowLabel: 'Angabe hinzufügen'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Bezeichnung
+            -
+              - handle
+              - label
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 30%
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Angabe
+            -
+              - handle
+              - value
+            -
+              - type
+              - multiline
+  maxRows: null
+  minRows: null
+  staticRows: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table

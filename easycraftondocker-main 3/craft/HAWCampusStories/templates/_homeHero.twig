@@ -1,0 +1,33 @@
+{% set heroImage = entry.homeImage.one() %}
+
+<section class="bg-primary bg-gradient text-white py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="{{ heroImage ? 'col-lg-7' : 'col-12' }}">
+        {% if example|default(false) %}
+          <h3 class="display-5 fw-bold mb-3">{{ entry.homeHeadline }}</h3>
+        {% else %}
+          <h1 class="display-5 fw-bold mb-3">{{ entry.homeHeadline }}</h1>
+        {% endif %}
+        {% if entry.homeIntro %}
+          <p class="lead mb-4">{{ entry.homeIntro|nl2br }}</p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-3">
+          {% if entry.homePrimaryLink %}
+            <a href="{{ entry.homePrimaryLink.url }}" class="btn btn-light btn-lg">{{ entry.homePrimaryLink.label }}</a>
+          {% endif %}
+          {% if entry.homeMoreLink %}
+            <a href="{{ entry.homeMoreLink.url }}" class="btn btn-outline-light btn-lg">{{ entry.homeMoreLink.label }}</a>
+          {% endif %}
+        </div>
+      </div>
+      {% if heroImage %}
+        <div class="col-lg-5">
+          <div class="card shadow border-0">
+            <img src="{{ heroImage.url }}" class="card-img-top" alt="{{ heroImage.alt ?? '' }}">
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
