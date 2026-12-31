@@ -28,6 +28,7 @@
   {% set username = author.profileUsername|default('') %}
   {% set realName = author.title|default('Campus Stories') %}
   {% set authorImage = author.profileImageUrl.url ?? '' %}
+  {% set official = author.profileOfficial ?? false %}
   {% set tagNames = story.storyTags.all()|map(tag => tag.title) %}
 
   {% for tag in tagNames %}
@@ -38,7 +39,7 @@
   {% if username and author.id not in recentUserIds and recentPosters|length < 5 %}
     {% set recentUserIds = recentUserIds|merge([author.id]) %}
     {% set recentPosters = recentPosters|merge([{
-      username: username, user_realname: realName, author_image_url: authorImage
+      username: username, user_realname: realName, author_image_url: authorImage, official: official
     }]) %}
   {% endif %}
 
@@ -46,10 +47,13 @@
   {% set matchesTag = activeTag is empty or activeTag|lower in tagNames|map(tag => tag|lower) %}
   {% set searchableText = ([story.storyBody, username, realName]|merge(tagNames))|join(' ')|lower %}
   {% set matchesPlace = activePlaceSlug is empty or (place and place.slug == activePlaceSlug) %}
-  {% if posts|length < 10 and matchesUser and matchesTag and matchesPlace and (needle is empty or needle in searchableText) %}
+  {# Beim Sprung vom Profil müssen auch ältere eigene Beiträge erreichbar sein. #}
+  {% if (activeUser is not empty or posts|length < 10) and matchesUser and matchesTag and matchesPlace and (needle is empty or needle in searchableText) %}
     {% set posts = posts|merge([{
       post_id: story.id,
       username: username,
+      profile_url: author.url ?? '',
+      official: official,
       user_realname: realName,
       author_image_url: authorImage,
       post_text: story.storyBody,

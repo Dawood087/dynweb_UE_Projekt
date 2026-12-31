@@ -4,21 +4,79 @@
 {% block profile_nav_class %} active{% endblock %}
 
 {% block content %}
-  <main class="container py-5">
-    <a class="d-inline-block mb-3 text-primary" href="/profile">← Zur Profilübersicht</a>
-    <div class="card border-0 shadow-sm">
-      <div class="card-body p-4 p-lg-5">
-        <div class="row align-items-center g-4">
-          <div class="col-md-auto">
-            {% include "_profileAvatar.twig" with {person: entry, avatarClass: 'border border-4 border-white shadow'} only %}
+  {# Die Verknüpfung im Beitrag entscheidet, zu welchem Profil er gehört. #}
+  {% set stories = craft.entries().section('campusStories')
+    .relatedTo({field: 'storyAuthor', targetElement: entry})
+    .orderBy('postDate DESC, id DESC').with(['storyTags', 'storyPlace']).all() %}
+  {% set count = stories|length %}
+  {% set feedUrl = '/feed?user=' ~ (entry.profileUsername|url_encode) %}
+
+  <main class="container py-4 py-lg-5">
+    <div class="col-lg-10 col-xl-9 col-xxl-8 mx-auto">
+      <a class="d-inline-block mb-3 text-primary" href="/profile">← Zur Profilübersicht</a>
+      <header class="card border-0 shadow-sm p-4">
+        <div class="row align-items-center g-4 text-center text-sm-start">
+          <div class="col-sm-auto">
+            {% include "_profileAvatar.twig" with {person: entry, avatarClass: 'border border-4 border-white shadow-sm'} only %}
           </div>
-          <div class="col-md">
-            <h1 class="fw-bold text-primary mb-1 text-break">{{ entry.title }}</h1>
-            <div class="text-muted mb-2 text-break">@{{ entry.profileUsername }}</div>
-            <div class="text-muted">{{ entry.profileRole.label }}</div>
+          <div class="col-sm">
+            <h1 class="h2 fw-bold text-primary mb-1 text-break">
+              {{ entry.title }}{% if entry.profileOfficial %} {% include "_officialBadge.twig" only %}{% endif %}
+            </h1>
+            <div class="text-secondary mb-2 text-break">@{{ entry.profileUsername }}</div>
+            <div>{{ entry.profileRole.label }} · {{ count }} {{ count == 1 ? 'Beitrag' : 'Beiträge' }}</div>
           </div>
         </div>
-      </div>
+      </header>
+
+      <section class="mt-4" aria-labelledby="beitraege">
+        <h2 class="h4 text-primary fw-bold mb-3" id="beitraege">Beiträge</h2>
+        <div class="row g-3">
+          {% for story in stories %}
+            {% set media = story.storyMedia.url ?? '' %}
+            {% set filename = media|split('?')|first|split('#')|first|split('/')|last|lower %}
+            {% set poster = story.storyPoster.url ?? '' %}
+            {% set place = story.storyPlace.one() %}
+            {% set tags = story.storyTags.all() %}
+            <div class="{{ count >= 3 ? 'col-sm-6 col-lg-4' : 'col-12' }}">
+              <article aria-label="{{ story.title }}" class="card border-0 shadow-sm overflow-hidden">
+                <div class="row g-0">
+                  {% if filename and filename != 'placeholder.jpg' %}
+                    <div class="{{ count >= 3 ? 'col-12' : 'col-sm-4 col-lg-3' }} bg-dark d-flex align-items-center">
+                      {% if filename ends with '.mp4' %}
+                        <video class="custom_feed_reel d-block w-100" controls playsinline preload="metadata"
+                               {% if poster %}poster="{{ poster }}"{% endif %} aria-label="{{ story.title }}">
+                          <source src="{{ media }}" type="video/mp4">
+                          <a href="{{ media }}">Video öffnen</a>
+                        </video>
+                      {% else %}
+                        <img src="{{ media }}" alt="{{ story.title }}" class="d-block w-100" loading="lazy">
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  <div class="{{ count >= 3 ? 'col-12' : 'col-sm' }} p-3 p-lg-4 d-flex flex-column align-items-start">
+                    <time datetime="{{ story.postDate|date('c') }}" class="small text-secondary">{{ story.postDate|date('d.m.Y') }}</time>
+                    <p class="mt-2 mb-0 text-break">{{ story.storyBody|nl2br }}</p>
+                    {% if place %}
+                      <a class="d-block mt-2 small" href="/campus-karte#ort-{{ place.slug|url_encode }}">Auf der Karte: {{ place.title }}</a>
+                    {% endif %}
+                    {% if tags %}
+                      <div class="d-flex flex-wrap gap-1 mt-3">
+                        {% for tag in tags %}
+                          <a class="badge text-bg-light text-decoration-none text-break text-wrap" href="/feed?tag={{ tag.title|url_encode }}">#{{ tag.title }}</a>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                    <a class="d-inline-block small mt-auto pt-3" href="{{ feedUrl }}#post-{{ story.id }}">Im Feed ansehen →</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          {% else %}
+            <p class="text-secondary">Dieses Profil hat noch keine Beiträge veröffentlicht.</p>
+          {% endfor %}
+        </div>
+      </section>
     </div>
   </main>
 {% endblock %}

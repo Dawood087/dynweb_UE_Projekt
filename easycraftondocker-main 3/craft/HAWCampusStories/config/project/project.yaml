@@ -1,4 +1,4 @@
-dateModified: 1798718630
+dateModified: 1798720346
 email:
   fromEmail: marat.repin@stu.haw-kiel.de
   fromName: HAWCampusStories
@@ -13,6 +13,7 @@ fs:
     url: /assets/design
 meta:
   __names__:
+    f504744b-1cd5-4b3a-973f-3cb443ebb580: 'Offizielles Profil' # Offizielles Profil
     bb82bf44-f841-4aa1-b0cd-2bf89ae70f2f: Bildquelle # Bildquelle
     e56d6c9e-0acd-4869-b3b8-d0cb991b688c: Ortsfoto # Ortsfoto
     ec5f8cd9-a2c2-4a53-9cf0-4e4de41c3f32: Bildlizenz # Bildlizenz

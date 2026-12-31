@@ -2,7 +2,24 @@
 {% block title %}Campus-Events | HAW Campus Stories{% endblock %}
 {% block events_nav_class %} active{% endblock %}
 {% block content %}
-  {% set allEvents = craft.entries().section('events').orderBy('eventDate asc').all() %}
+  {# Ein Termin bleibt wie auf der Campus-Karte bis zum Ende des Tages sichtbar. #}
+  {% set today = now|date('Y-m-d', timezone='Europe/Berlin') %}
+  {% set upcoming = craft.entries().section('events').eventDate('>= ' ~ today)
+    .orderBy('eventDate asc').with(['eventImage']).all() %}
+
+  {# Nur Kategorien anbieten, für die es auch Termine gibt. #}
+  {% set categories = {} %}
+  {% for event in upcoming %}
+    {% set category = event.eventCategory %}
+    {% if category.value is not empty %}
+      {% set categories = categories|merge({('cat-' ~ category.value): category}) %}
+    {% endif %}
+  {% endfor %}
+  {% set input = craft.app.request.getQueryParam('kategorie', '') %}
+  {% set selected = input is iterable ? null : (categories['cat-' ~ input] ?? null) %}
+  {% set allEvents = selected ? upcoming|filter(event => event.eventCategory.value == selected.value) : upcoming %}
+
+  {% set filterQuery = selected ? '?kategorie=' ~ (selected.value|url_encode) : '' %}
   {% set highlight = null %}
   {% for event in allEvents %}
     {% if event.eventHighlight and highlight is null %}{% set highlight = event %}{% endif %}
@@ -12,19 +29,32 @@
       <h1 class="fw-bold text-primary">{{ entry.title }}</h1>
       {% if entry.eventIntro %}<p class="lead text-secondary mb-0">{{ entry.eventIntro|nl2br }}</p>{% endif %}
     </header>
+    {% if categories %}
+      <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="Events nach Kategorie filtern">
+        <a href="{{ entry.url }}" class="btn {{ selected ? 'btn-outline-primary' : 'btn-primary' }}"
+           {% if not selected %}aria-current="page"{% endif %}>Alle Events</a>
+        {% for category in categories %}
+          {% set active = selected and category.value == selected.value %}
+          <a href="{{ entry.url }}?kategorie={{ category.value|url_encode }}"
+             class="btn {{ active ? 'btn-primary' : 'btn-outline-primary' }}"
+             {% if active %}aria-current="page"{% endif %}>{{ category.label }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
     {% if highlight %}
       {% set image = highlight.eventImage.one() %}
       <article class="card border-0 shadow-sm overflow-hidden mb-4">
         <div class="row g-0">
-          <div class="col-lg-6 d-flex align-items-center">
+          <div class="{{ image ? 'col-lg-6' : 'col-12' }} d-flex align-items-center">
             <div class="card-body p-4 p-lg-5">
               <p class="text-primary fw-bold mb-2">Event-Highlight</p>
               <h2 class="fw-bold mb-3">{{ highlight.title }}</h2>
               <p class="text-secondary">{{ highlight.eventDescription }}</p>
               <p class="fw-bold mb-2"><time datetime="{{ highlight.eventDate|date('c', timezone='Europe/Berlin') }}">{{ highlight.eventDate|date('d.m.Y · H:i', timezone='Europe/Berlin') }} Uhr</time></p>
               <p class="mb-3">{{ highlight.eventLocation }}</p>
-              <p class="small text-secondary">{{ highlight.eventCategory.label }} · {{ highlight.eventCost }}</p>
-              <a class="btn btn-primary" href="{{ highlight.url }}">Mehr erfahren<span class="visually-hidden">: {{ highlight.title }}</span></a>
+              <p class="small text-secondary">{{ [highlight.eventCategory.label, highlight.eventCost]|filter(value => value is not empty)|join(' · ') }}</p>
+              <a class="btn btn-primary" href="{{ highlight.url }}{{ filterQuery }}">Mehr erfahren<span class="visually-hidden">: {{ highlight.title }}</span></a>
             </div>
           </div>
           {% if image %}<div class="col-lg-6 custom_event_hero_media"><img class="custom_event_hero_image" src="{{ image.url }}" alt="{{ image.alt ?: highlight.title }}" fetchpriority="high"></div>{% endif %}
@@ -43,14 +73,14 @@
                 <p class="text-secondary">{{ event.eventDescription }}</p>
                 <p class="fw-bold mb-1"><time datetime="{{ event.eventDate|date('c', timezone='Europe/Berlin') }}">{{ event.eventDate|date('d.m.Y · H:i', timezone='Europe/Berlin') }} Uhr</time></p>
                 <p>{{ event.eventLocation }}</p>
-                <p class="small text-secondary">{{ event.eventCategory.label }} · {{ event.eventCost }}</p>
-                <a class="btn btn-outline-primary mt-auto" href="{{ event.url }}">Details ansehen<span class="visually-hidden">: {{ event.title }}</span></a>
+                <p class="small text-secondary">{{ [event.eventCategory.label, event.eventCost]|filter(value => value is not empty)|join(' · ') }}</p>
+                <a class="btn btn-outline-primary mt-auto" href="{{ event.url }}{{ filterQuery }}">Details ansehen<span class="visually-hidden">: {{ event.title }}</span></a>
               </div>
             </article>
           </div>
         {% endif %}
       {% else %}
-        <div class="col-12"><p class="bg-white rounded p-4">Aktuell sind keine Veranstaltungen veröffentlicht. Schau bald wieder vorbei.</p></div>
+        <div class="col-12"><p class="bg-white rounded p-4">Aktuell sind keine weiteren Veranstaltungen geplant. Schau bald wieder vorbei.</p></div>
       {% endfor %}
     </div>
   </main>

@@ -53,7 +53,14 @@
                   <img src="{{ authorImage }}" class="rounded-circle custom_feed_avatar flex-shrink-0" alt="" loading="lazy"/>
                 {% endif %}
                 <div>
-                  <h2 class="h6 fw-bold mb-0 text-break">{{ author }}</h2>
+                  <h2 class="h6 fw-bold mb-0 text-break">
+                    {% if post.profile_url|default('') %}
+                      <a class="link-dark text-decoration-none" href="{{ post.profile_url }}">{{ author }}</a>
+                    {% else %}
+                      {{ author }}
+                    {% endif %}
+                    {% if post.official|default(false) %}{% include "_officialBadge.twig" only %}{% endif %}
+                  </h2>
                   {% if post.username %}
                     <a href="{{ feedPath }}?user={{ post.username|url_encode }}{{ placeSuffix }}" class="small text-primary text-decoration-none text-break">@{{ post.username }}</a>
                   {% endif %}
@@ -120,7 +127,10 @@
                   <img src="{{ posterImage }}" class="rounded-circle custom_feed_avatar flex-shrink-0" alt="" loading="lazy"/>
                 {% endif %}
                 <span class="text-break">
-                  <strong class="d-block small">{{ poster.user_realname|default(poster.username) }}</strong>
+                  <strong class="d-block small">
+                    {{ poster.user_realname|default(poster.username) }}
+                    {% if poster.official|default(false) %}{% include "_officialBadge.twig" only %}{% endif %}
+                  </strong>
                   <span class="d-block small text-body-secondary">@{{ poster.username }}</span>
                 </span>
               </a>

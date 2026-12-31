@@ -1,0 +1,13 @@
+columnSuffix: null
+handle: profileOfficial
+instructions: 'Zeigt den blauen Haken in der Profilübersicht, im Profil und im Feed. Nur für bestätigte Hochschulprofile aktivieren.'
+name: 'Offizielles Profil'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

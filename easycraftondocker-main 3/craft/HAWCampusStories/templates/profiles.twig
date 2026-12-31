@@ -13,9 +13,12 @@
           <li class="col">
             <a class="card h-100 p-3 border-0 shadow-sm text-center text-decoration-none text-dark custom_profile_card"
                href="/profile.php?user={{ person.slug|url_encode }}"
-               aria-label="{{ person.title }}, {{ person.profileRole.label }}">
+               aria-label="{{ person.title }}, {{ person.profileRole.label }}{{ person.profileOfficial ? ', offizielles Profil' : '' }}">
               {% include "_profileAvatar.twig" with {person: person, avatarClass: 'custom_profile_avatar_small mx-auto', lazy: true} only %}
-              <span class="mt-2 fw-semibold">{{ person.profileRole.label }}</span>
+              <span class="mt-2 fw-semibold">
+                {{ person.profileRole.label }}
+                {% if person.profileOfficial %}{% include "_officialBadge.twig" only %}{% endif %}
+              </span>
             </a>
           </li>
         {% endfor %}

@@ -1,51 +1,122 @@
-{
-  "name": "Campus-Profil",
-  "handle": "campusProfile",
-  "hasTitleField": true,
-  "titleFormat": null,
-  "showSlugField": true,
-  "showStatusField": true,
-  "titleTranslationMethod": "site",
-  "slugTranslationMethod": "site",
-  "uiLabelFormat": "{title}",
-  "fieldLayouts": {
-    "abd84136-49cc-4d81-8cf2-14adb04b122f": {
-      "tabs": [
-        {
-          "name": "Inhalt",
-          "uid": "2fbfa3c8-0b66-46e2-a807-bce73776045b",
-          "elements": [
-            {
-              "type": "craft\\fieldlayoutelements\\entries\\EntryTitleField",
-              "uid": "a0c343ff-31a4-471e-8500-32faae8e81cf",
-              "label": "Vollständiger Name",
-              "required": true,
-              "width": 100
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "0bb876de-2f3e-41df-ad3d-4418e184fa3b",
-              "fieldUid": "ef746fbe-6c6a-49b2-9ef9-edd4852a4965",
-              "required": true,
-              "width": 100
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "dd1f9d4d-f4b6-4600-98d8-cb59a557919d",
-              "fieldUid": "e4fbe70d-efd8-408b-a7d6-ab511b05bd1b",
-              "required": false,
-              "width": 100
-            },
-            {
-              "type": "craft\\fieldlayoutelements\\CustomField",
-              "uid": "e80c95d8-3e50-4d7f-939a-3960a2333174",
-              "fieldUid": "45ebef81-1750-487b-953e-c817d9de1b7d",
-              "required": true,
-              "width": 100
-            }
-          ]
-        }
-      ]
-    }
-  }
-}
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  abd84136-49cc-4d81-8cf2-14adb04b122f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: 'Vollständiger Name'
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: a0c343ff-31a4-471e-8500-32faae8e81cf
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ef746fbe-6c6a-49b2-9ef9-edd4852a4965 # Benutzername
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0bb876de-2f3e-41df-ad3d-4418e184fa3b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e4fbe70d-efd8-408b-a7d6-ab511b05bd1b # Profilbild (URL)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: dd1f9d4d-f4b6-4600-98d8-cb59a557919d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 45ebef81-1750-487b-953e-c817d9de1b7d # Rolle
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e80c95d8-3e50-4d7f-939a-3960a2333174
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f504744b-1cd5-4b3a-973f-3cb443ebb580 # Offizielles Profil
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3dc131ca-1d9b-452d-afb2-14d77ef09866
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 2fbfa3c8-0b66-46e2-a807-bce73776045b
+        userCondition: null
+    thumbFieldKey: null
+handle: campusProfile
+hasTitleField: true
+icon: null
+name: Campus-Profil
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'
